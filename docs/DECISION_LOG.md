@@ -82,3 +82,46 @@
 - **Reason / Rationale:** Provides a cohesive, production-grade UI spec and visual reference for Member 4's interactive dashboard.
 - **Affected Areas / Files:** `dashboard/index.html`, `teammate-prompts/MEMBER_4_VIZ_STITCH_REPORT.md`.
 - **Verification Status:** Generated in StitchMCP.
+
+---
+
+## DEC-007: Require Physical HDFS Replication and Use the Cluster YARN Endpoint
+- **Date:** 2026-12-12
+- **Owner:** Member 2 (Data Engineering)
+- **HDFS:** Upload the sample with replication 1, then require `hdfs dfs -setrep -w 2` to complete within two minutes. This records a 1-to-2 change on reruns and surfaces a failed physical replication check as an error. The cluster needs two live DataNodes.
+- **Pig:** Run both datasets with `run_pig_and_export.sh`. The wrapper stops on a failed job and accepts a client property file through `PIG_PROPERTIES_FILE` for the ResourceManager hostname and container memory settings. In the Docker verification environment, the ResourceManager is `resourcemanager` and the NodeManager runs the `mapreduce_shuffle` service.
+- **Docker verification:** Started `bda-member2-datanode`, `bda-member2-nodemanager`, and `bda-member2-jobhistory` on the existing Compose network. Pig uses `bda-member2-jobhistory:10020` to retrieve counters after a job completes. The NodeManager advertises 2,048 MiB to YARN. The settings in `pig/docker-pig.properties` request a 1,024 MiB application master and 768 MiB map and reduce containers. Eligible jobs can run their tasks in the YARN application master. The Pig job configuration uses DataNode IP addresses after a job-history copy failed to resolve an advertised hostname.
+- **Rerun in this cluster:** `docker exec -e PIG_PROPERTIES_FILE=/workspace/pig/docker-pig.properties bda-client bash /workspace/pig/run_pig_and_export.sh`
+
+For a fresh copy of the existing Compose stack, run the following Bash commands from the repository root to start the verification services. Start them once per cluster.
+
+```bash
+network=$(docker inspect bda-client --format '{{range $name, $_ := .NetworkSettings.Networks}}{{$name}}{{end}}')
+docker run -d --name bda-member2-datanode --hostname bda-member2-datanode \
+  --network "$network" --memory 448m --env-file infrastructure/hadoop.env \
+  -e HDFS_DATANODE_OPTS=-Xmx256m bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+docker run -d --name bda-member2-nodemanager --hostname bda-member2-nodemanager \
+  --network "$network" --memory 1700m --env-file infrastructure/hadoop.env \
+  -e YARN_CONF_yarn_resourcemanager_hostname=resourcemanager \
+  -e YARN_CONF_yarn_nodemanager_aux___services=mapreduce_shuffle \
+  -e YARN_CONF_yarn_nodemanager_resource_memory___mb=2048 \
+  -e YARN_NODEMANAGER_OPTS=-Xmx256m bde2020/hadoop-nodemanager:2.0.0-hadoop3.2.1-java8
+docker run -d --name bda-member2-jobhistory --hostname bda-member2-jobhistory \
+  --network "$network" --memory 448m --env-file infrastructure/hadoop.env \
+  --health-cmd 'curl -fsS http://localhost:19888/ws/v1/history/info' \
+  --health-start-period 30s --health-interval 5s \
+  -e MAPRED_HISTORYSERVER_OPTS=-Xmx256m \
+  bde2020/hadoop-historyserver:2.0.0-hadoop3.2.1-java8 mapred historyserver
+```
+
+The ResourceManager also writes completed application state to HDFS. In this Docker network, selecting DataNodes by IP prevented a stale or unresolvable hostname from blocking that write. Apply the runtime setting before starting Pig jobs.
+
+```bash
+docker exec bda-resourcemanager sed -i 's/dfs.client.use.datanode.hostname true/dfs.client.use.datanode.hostname false/' /entrypoint.sh
+docker restart bda-resourcemanager
+docker exec bda-client sed -i 's@<name>dfs.client.use.datanode.hostname</name><value>true</value>@<name>dfs.client.use.datanode.hostname</name><value>false</value>@g' /etc/hadoop/hdfs-site.xml
+```
+
+Both Pig MapReduce runs reported success. An independent check matched all 123 sample and 706 full degree bins, both top-20 lists, the dangling counts, and the `LOG10` outputs to the source edges. The three CSVs matched the full Pig results and the interface headers. HDFS `fsck` confirmed two live replicas for the sample block and no missing or corrupt blocks in `/bda/p8/raw`.
+
+The existing Java PageRank driver ran ten iterations in Hadoop local mode inside `bda-client` to supply the upstream ranks. The full output contained 875,713 positive scores with a total of 0.999998720. All 20 nodes in the in-degree CSV matched those scores.

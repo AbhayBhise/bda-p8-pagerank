@@ -1,0 +1,52 @@
+# Non-Default Block Size Verification (64MB = 67108864 bytes vs default 128MB = 134217728 bytes)
+# Command: hdfs dfs -D dfs.blocksize=67108864 -put -f /workspace/data/processed/web-Google.txt /bda/p8/raw/blocksize_test/web-Google-64m.txt
+
+--- Default 128MB Upload (/bda/p8/raw/full/web-Google.txt) ---
+web-Google.txt | rep=1 | blocksize=134217728 | size=70274887
+
+--- Custom 64MB Upload (/bda/p8/raw/blocksize_test/web-Google-64m.txt) ---
+web-Google-64m.txt | rep=1 | blocksize=67108864 | size=70274887
+
+--- HDFS fsck on 64MB blocksize file (shows 2 blocks instead of 1) ---
+FSCK started by root (auth:SIMPLE) from /172.18.0.10 for path /bda/p8/raw/blocksize_test/web-Google-64m.txt at Sat Dec 12 13:33:59 UTC 2026
+/bda/p8/raw/blocksize_test/web-Google-64m.txt 70274887 bytes, replicated: replication=1, 2 block(s):  OK
+0. BP-1998218780-172.18.0.2-1797079055382:blk_1073741845_1021 len=67108864 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.4:9866,DS-3a184021-b461-4a7a-b8a7-49904721994f,DISK]]
+1. BP-1998218780-172.18.0.2-1797079055382:blk_1073741846_1022 len=3166023 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.11:9866,DS-83708527-0af9-4efe-a73a-4fdf26a85a51,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	70274887 B
+ Total files:	1
+ Total blocks (validated):	2 (avg. block size 35137443 B)
+ Minimally replicated blocks:	2 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+FSCK ended at Sat Dec 12 13:33:59 UTC 2026 in 78 milliseconds
+
+
+The filesystem under path '/bda/p8/raw/blocksize_test/web-Google-64m.txt' is HEALTHY

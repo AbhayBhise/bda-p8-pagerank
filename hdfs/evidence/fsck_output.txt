@@ -1,0 +1,65 @@
+# HDFS Directory Listing (/bda/p8)
+drwxr-xr-x   - root supergroup          0 2026-12-12 12:54 /bda/p8/hive
+drwxr-xr-x   - root supergroup          0 2026-12-12 12:54 /bda/p8/output
+drwxr-xr-x   - root supergroup          0 2026-12-12 12:54 /bda/p8/pig
+drwxr-xr-x   - root supergroup          0 2026-12-12 12:54 /bda/p8/raw
+drwxr-xr-x   - root supergroup          0 2026-12-12 13:33 /bda/p8/raw/blocksize_test
+-rw-r--r--   1 root supergroup   70274887 2026-12-12 13:33 /bda/p8/raw/blocksize_test/web-Google-64m.txt
+drwxr-xr-x   - root supergroup          0 2026-12-12 13:33 /bda/p8/raw/full
+-rw-r--r--   1 root supergroup   70274887 2026-12-12 13:33 /bda/p8/raw/full/web-Google.txt
+drwxr-xr-x   - root supergroup          0 2026-12-12 13:32 /bda/p8/raw/sample
+-rw-r--r--   2 root supergroup     929362 2026-12-12 13:32 /bda/p8/raw/sample/web-Google-10k.txt
+
+# HDFS fsck (/bda/p8/raw -files -blocks -locations)
+FSCK started by root (auth:SIMPLE) from /172.18.0.10 for path /bda/p8/raw at Sat Dec 12 13:35:05 UTC 2026
+/bda/p8/raw <dir>
+/bda/p8/raw/blocksize_test <dir>
+/bda/p8/raw/blocksize_test/web-Google-64m.txt 70274887 bytes, replicated: replication=1, 2 block(s):  OK
+0. BP-1998218780-172.18.0.2-1797079055382:blk_1073741845_1021 len=67108864 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.4:9866,DS-3a184021-b461-4a7a-b8a7-49904721994f,DISK]]
+1. BP-1998218780-172.18.0.2-1797079055382:blk_1073741846_1022 len=3166023 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.11:9866,DS-83708527-0af9-4efe-a73a-4fdf26a85a51,DISK]]
+
+/bda/p8/raw/full <dir>
+/bda/p8/raw/full/web-Google.txt 70274887 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1998218780-172.18.0.2-1797079055382:blk_1073741844_1020 len=70274887 Live_repl=1  [DatanodeInfoWithStorage[172.18.0.4:9866,DS-3a184021-b461-4a7a-b8a7-49904721994f,DISK]]
+
+/bda/p8/raw/sample <dir>
+/bda/p8/raw/sample/web-Google-10k.txt 929362 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1998218780-172.18.0.2-1797079055382:blk_1073741843_1019 len=929362 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.11:9866,DS-83708527-0af9-4efe-a73a-4fdf26a85a51,DISK], DatanodeInfoWithStorage[172.18.0.4:9866,DS-3a184021-b461-4a7a-b8a7-49904721994f,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			4
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	141479136 B
+ Total files:	3
+ Total blocks (validated):	4 (avg. block size 35369784 B)
+ Minimally replicated blocks:	4 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.25
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+FSCK ended at Sat Dec 12 13:35:05 UTC 2026 in 46 milliseconds
+
+
+The filesystem under path '/bda/p8/raw' is HEALTHY
