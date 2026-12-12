@@ -1,0 +1,12 @@
+# Replication Factor Change Verification
+# Target file: /bda/p8/raw/sample/web-Google-10k.txt
+
+--- BEFORE setrep ---
+web-Google-10k.txt | rep=1 | blocksize=134217728 | size=929362
+
+--- Running: hdfs dfs -setrep -w 2 /bda/p8/raw/sample/web-Google-10k.txt ---
+Replication 2 set: /bda/p8/raw/sample/web-Google-10k.txt
+Waiting for /bda/p8/raw/sample/web-Google-10k.txt .... done
+
+--- AFTER setrep ---
+web-Google-10k.txt | rep=2 | blocksize=134217728 | size=929362
