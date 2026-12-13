@@ -1,0 +1,150 @@
+{
+  "nodes_compared": 10000,
+  "edges": 67666,
+  "spearman_rho": 0.99989,
+  "pearson_r": 0.999596,
+  "l1_error": 0.019841,
+  "top20_overlap": 20,
+  "top20_comparison": [
+    {
+      "rank": 1,
+      "mr_node": "438493",
+      "mr_score": 0.01414057,
+      "nx_node": "438493",
+      "nx_score": 0.01397928
+    },
+    {
+      "rank": 2,
+      "mr_node": "417728",
+      "mr_score": 0.00704774,
+      "nx_node": "417728",
+      "nx_score": 0.00694122
+    },
+    {
+      "rank": 3,
+      "mr_node": "232639",
+      "mr_score": 0.00618469,
+      "nx_node": "232639",
+      "nx_score": 0.00632313
+    },
+    {
+      "rank": 4,
+      "mr_node": "425770",
+      "mr_score": 0.00459674,
+      "nx_node": "425770",
+      "nx_score": 0.00463854
+    },
+    {
+      "rank": 5,
+      "mr_node": "605856",
+      "mr_score": 0.00383782,
+      "nx_node": "605856",
+      "nx_score": 0.00378569
+    },
+    {
+      "rank": 6,
+      "mr_node": "887268",
+      "mr_score": 0.00361636,
+      "nx_node": "887268",
+      "nx_score": 0.00369951
+    },
+    {
+      "rank": 7,
+      "mr_node": "74397",
+      "mr_score": 0.0036137,
+      "nx_node": "185821",
+      "nx_score": 0.00356692
+    },
+    {
+      "rank": 8,
+      "mr_node": "185821",
+      "mr_score": 0.00358194,
+      "nx_node": "74397",
+      "nx_score": 0.00353812
+    },
+    {
+      "rank": 9,
+      "mr_node": "245403",
+      "mr_score": 0.00339966,
+      "nx_node": "245403",
+      "nx_score": 0.00347664
+    },
+    {
+      "rank": 10,
+      "mr_node": "32163",
+      "mr_score": 0.00335568,
+      "nx_node": "32163",
+      "nx_score": 0.00337552
+    },
+    {
+      "rank": 11,
+      "mr_node": "705154",
+      "mr_score": 0.00291311,
+      "nx_node": "705154",
+      "nx_score": 0.00285417
+    },
+    {
+      "rank": 12,
+      "mr_node": "845229",
+      "mr_score": 0.00289228,
+      "nx_node": "845229",
+      "nx_score": 0.00283384
+    },
+    {
+      "rank": 13,
+      "mr_node": "537167",
+      "mr_score": 0.00283652,
+      "nx_node": "537167",
+      "nx_score": 0.0027794
+    },
+    {
+      "rank": 14,
+      "mr_node": "867923",
+      "mr_score": 0.00275037,
+      "nx_node": "867923",
+      "nx_score": 0.0027245
+    },
+    {
+      "rank": 15,
+      "mr_node": "577977",
+      "mr_score": 0.00274821,
+      "nx_node": "577977",
+      "nx_score": 0.00269318
+    },
+    {
+      "rank": 16,
+      "mr_node": "877491",
+      "mr_score": 0.00272462,
+      "nx_node": "877491",
+      "nx_score": 0.0026884
+    },
+    {
+      "rank": 17,
+      "mr_node": "11342",
+      "mr_score": 0.00271368,
+      "nx_node": "11342",
+      "nx_score": 0.00268811
+    },
+    {
+      "rank": 18,
+      "mr_node": "449439",
+      "mr_score": 0.0026991,
+      "nx_node": "449439",
+      "nx_score": 0.00264554
+    },
+    {
+      "rank": 19,
+      "mr_node": "891835",
+      "mr_score": 0.00266599,
+      "nx_node": "891835",
+      "nx_score": 0.00264103
+    },
+    {
+      "rank": 20,
+      "mr_node": "0",
+      "mr_score": 0.00258891,
+      "nx_node": "0",
+      "nx_score": 0.00256175
+    }
+  ]
+}
