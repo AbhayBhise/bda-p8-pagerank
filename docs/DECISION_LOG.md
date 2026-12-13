@@ -85,6 +85,7 @@
 
 ---
 
+<<<<<<< HEAD
 ## DEC-007: Require Physical HDFS Replication and Use the Cluster YARN Endpoint
 - **Date:** 2026-12-12
 - **Owner:** Member 2 (Data Engineering)
@@ -135,3 +136,15 @@ The existing Java PageRank driver ran ten iterations in Hadoop local mode inside
 - **Reason / Rationale:** Without `yarn.resourcemanager.hostname=resourcemanager`, `bda-client` defaulted to `0.0.0.0:8032` (`UnsetHostnameOrPort`) when submitting YARN jobs, and without `mapreduce_shuffle`, NodeManager could not serve map outputs. Baking these into `hadoop.env` makes every fresh `docker compose up` work out-of-the-box without manual `sed` or `docker run` overrides.
 - **Affected Areas / Files:** `infrastructure/hadoop.env`, `scripts/run_member1_mr.sh`.
 - **Verification Status:** Verified via container recreation (`docker compose up -d`).
+=======
+## DEC-007: Hive Warehouse Tuning, Summary Export & Counter-Aware Scale Benchmarking
+- **Date:** 2026-12-13
+- **Owner:** Member 3 (Data Warehousing & Validation)
+- **Decision Made:**
+  1. **Hive Storage & Partitioning (`hive/p8_analytics.hql`):** Added `ANALYZE TABLE ... COMPUTE STATISTICS` and `DESCRIBE FORMATTED` on both `edges_managed` (TEXTFILE) and `edges_orc` (ORC + SNAPPY) to capture row/size compression metrics; populated both `dataset_scope='full'` and `dataset_scope='sample'` partitions in `node_degrees_part`; and updated Q3 to compute both `in_count` and `out_count` via `FULL OUTER JOIN` for direct compatibility with `degree_distribution.csv`.
+  2. **Automated Summary Export (`hive/export_hive_outputs.sh`):** Added a Beeline + HDFS runner that captures `hive/evidence/hive_outputs.txt` (including `hdfs dfs -du -s -h` ORC vs Text comparison) and exports `top20_pagerank.csv`, `top20_indegree.csv`, `degree_distribution.csv`, and `dangling_summary.json` matching `docs/INTERFACE_CONTRACTS.md`.
+  3. **Scale Test Counter Extraction (`benchmarks/scale_test.sh`):** Extended `run_timed` to tee Hadoop job logs to `benchmarks/logs/` and parse `EDGES_TOTAL`, `NODES_TOTAL`, `DANGLING_NODES`, `Map input records`, and `Reduce output records` into `output/summary/scale_benchmark.json` while preserving existing timing keys for `viz/generate_charts.py` and `dashboard/index.html`.
+- **Reason / Rationale:** Ensures all exam rubric requirements (ORC vs Text size comparison, multi-partition table, exported CSV/JSON summaries, and Hadoop counters in scale benchmarks) are produced automatically with zero manual post-processing.
+- **Affected Areas / Files:** `hive/p8_analytics.hql`, `hive/export_hive_outputs.sh`, `validation/test_networkx_pagerank.py`, `benchmarks/scale_test.sh`, `docs/DECISION_LOG.md`.
+- **Verification Status:** `validation/test_networkx_pagerank.py` verified locally via `unittest`; Hive & Hadoop cluster scripts ready for `bda-client` execution.
+>>>>>>> origin/member3/hive-validation-benchmarks
