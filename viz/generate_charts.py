@@ -143,9 +143,10 @@ def plot_convergence(summary_dir: Path, charts_dir: Path) -> bool:
         ax1.annotate(
             f"{row['l1_delta']:.2e}",
             (row["iteration"], row["l1_delta"]),
-            textcoords="offset points", xytext=(0, 8), ha="center", fontsize=7.5, color="#065f46"
+            textcoords="offset points", xytext=(5, 6), ha="left", fontsize=7.5, color="#065f46"
         )
     ax1.set_yscale("log")
+    ax1.set_ylim(df["l1_delta"].min() * 0.65, df["l1_delta"].max() * 1.75)
     ax1.set_title("PageRank L1 Convergence per Iteration (d = 0.85)")
     ax1.set_xlabel("Iteration")
     ax1.set_ylabel("L1 Rank Delta (log scale)")
@@ -228,10 +229,11 @@ def plot_top20_comparison(summary_dir: Path, charts_dir: Path) -> bool:
         overlap_count = len(set(df_plot["node_str"]) & top20_in_ids)
         ax1.legend(
             handles=[
-                Patch(facecolor="#0284c7", label=f"In Both Top-20 PR & In-Degree ({overlap_count}/20)"),
+                Patch(facecolor="#0284c7", label=f"Both Top-20 PR & In-Deg ({overlap_count}/20)"),
                 Patch(facecolor="#f59e0b", label=f"Top-20 PR Only ({20 - overlap_count}/20)"),
             ],
-            loc="lower right", fontsize=8, frameon=True, facecolor="#f8fafc"
+            loc="upper center", bbox_to_anchor=(0.5, -0.10), ncol=2,
+            fontsize=8, frameon=True, facecolor="#f8fafc"
         )
 
     # Right panel: PageRank vs In-Degree scatter comparing Top-20 PageRank vs Top-20 In-Degree

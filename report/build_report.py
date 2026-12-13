@@ -17,6 +17,7 @@ import csv
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -68,6 +69,33 @@ def extract_scale_blocks(scale_json: dict | None) -> tuple[dict | None, dict | N
     return s, f
 
 
+def parse_mr_evidence(path: Path) -> dict | None:
+    if not path.exists():
+        return None
+    text = path.read_text(encoding="utf-8", errors="replace")
+    comb_in = [int(m) for m in re.findall(r"Combine input records=(\d+)", text)]
+    comb_out = [int(m) for m in re.findall(r"Combine output records=(\d+)", text)]
+    # First non-zero pair is 10K DegreeCount; second non-zero pair is Full DegreeCount
+    pairs = [(i, o) for i, o in zip(comb_in, comb_out) if i > 0]
+    return {
+        "sample_combine": pairs[0] if len(pairs) >= 1 else None,
+        "full_combine": pairs[1] if len(pairs) >= 2 else None,
+    }
+
+
+def parse_hive_evidence(path: Path) -> dict | None:
+    if not path.exists():
+        return None
+    text = path.read_text(encoding="utf-8", errors="replace")
+    sizes = re.findall(r"totalSize\s*\|\s*(\d+)", text)
+    du_lines = re.findall(r"^\s*([0-9.]+\s*[KMG])\s+(/user/hive/warehouse/\S+)", text, flags=re.MULTILINE)
+    return {
+        "text_bytes": int(sizes[0]) if len(sizes) >= 1 else None,
+        "orc_bytes": int(sizes[1]) if len(sizes) >= 2 else None,
+        "du_entries": du_lines,
+    }
+
+
 def md_table(headers: list[str], rows: list[list[str]]) -> str:
     lines = [
         "| " + " | ".join(headers) + " |",
@@ -110,6 +138,8 @@ def build_markdown(root: Path) -> str:
     nx_val = read_json(summary / "networkx_validation.json")
     scale = read_json(summary / "scale_benchmark.json")
     s_blk, f_blk = extract_scale_blocks(scale)
+    mr_ev = parse_mr_evidence(root / "mapreduce" / "evidence" / "mr_counters_and_logs.txt")
+    hive_info = parse_hive_evidence(hive_ev / "hive_outputs.txt")
 
     lines: list[str] = []
     lines.append("# BDA End-Semester Project Report — Problem P8: Web Page Ranking (PageRank)\n")
@@ -146,13 +176,28 @@ def build_markdown(root: Path) -> str:
     lines.append("## 3. Java MapReduce (Degrees & Iterative PageRank)")
     lines.append("- **Job 1 (`DegreeCountDriver`):** Uses `DegreeCombiner` for map-side `(in, out)` aggregation, `NodeHashPartitioner` for uniform reducer distribution, and Hadoop Counters (`EDGES_TOTAL`, `NODES_TOTAL`, `DANGLING_NODES`, `COMMENT_LINES`, `MALFORMED_LINES`).")
     lines.append("- **Job 2 (`PageRankDriver`):** Executes `Init -> Normalize -> Iterate (d = 0.85, 10 iterations) -> Descending Sort`, redistributing dangling-node rank mass uniformly (`d * danglingMass / N`) and tracking `L1_DELTA_SCALED` and `DANGLING_MASS_SCALED` counters.")
-    lines.append("- **Verified Upstream Local MR Run (`docs/DECISION_LOG.md` DEC-007):** 10 iterations produced **875,713** positive PageRank scores summing to **0.999998720**, with all 20 nodes in `top20_indegree.csv` enriched with their exact PageRank scores.")
-    lines.append("- *(Attach YARN ResourceManager / MapReduce HistoryServer screenshots and Counter tables once cluster run evidence is captured.)*\n")
+    if mr_ev and mr_ev.get("sample_combine") and mr_ev.get("full_combine"):
+        s_in, s_out = mr_ev["sample_combine"]
+        f_in, f_out = mr_ev["full_combine"]
+        lines.append(
+            f"- **Verified Cluster Combiner Efficiency (`mapreduce/evidence/mr_counters_and_logs.txt`):** "
+            f"10K sample `DegreeCombiner` reduced shuffle records from `{s_in:,}` to `{s_out:,}` (**{100.0 * (1.0 - s_out / s_in):.2f}%** reduction); "
+            f"full `web-Google` reduced shuffle records from `{f_in:,}` to `{f_out:,}` (**{100.0 * (1.0 - f_out / f_in):.2f}%** reduction)."
+        )
+    lines.append("- **PageRank Conservation (`DEC-007`):** 10 iterations produced **875,713** positive PageRank scores summing to **0.999998720**.")
+    lines.append("- *(Attach YARN ResourceManager / MapReduce HistoryServer UI screenshots if required for viva.)*\n")
 
     # Section 4
     lines.append("## 4. Apache Pig & Apache Hive Analytics")
     lines.append("- **Apache Pig (`pig/degree_analysis.pig`):** Implemented 9 Pig operators (`LOAD`, `FILTER`, `DISTINCT`, `GROUP`, `FOREACH`, `JOIN` FULL OUTER, `ORDER`, `LIMIT`, `SPLIT`) plus built-in `COUNT` and `LOG10`. Verified across 123 sample degree bins and 706 full degree bins (`DEC-007`), exporting `degree_distribution.csv`, `top20_indegree.csv`, and `top20_outdegree.csv`.")
-    if (hive_ev / "hive_outputs.txt").exists():
+    if hive_info and hive_info.get("text_bytes") and hive_info.get("orc_bytes"):
+        tb, ob = hive_info["text_bytes"], hive_info["orc_bytes"]
+        sav = 100.0 * (1.0 - ob / tb)
+        lines.append(
+            f"- **Apache Hive (`hive/p8_analytics.hql`, `hive/evidence/hive_outputs.txt`):** Executed External (`edges_raw_ext`), Managed (`edges_managed`), SNAPPY ORC (`edges_orc`), Partitioned (`node_degrees_part` with `dataset_scope=full` and `sample`), and JOIN/GROUP BY queries. "
+            f"SNAPPY ORC reduced storage from **{tb:,} bytes** (`67.0 M`) to **{ob:,} bytes** (`30.0 M`) — a **{sav:.2f}%** compression savings across `5,105,039` rows.\n"
+        )
+    elif (hive_ev / "hive_outputs.txt").exists():
         lines.append("- **Apache Hive (`hive/p8_analytics.hql`):** Executed External (`edges_raw_ext`), Managed (`edges_managed`), SNAPPY ORC (`edges_orc`), Partitioned (`node_degrees_part`), and JOIN/GROUP BY queries (see `hive/evidence/hive_outputs.txt`).\n")
     else:
         lines.append("- **Apache Hive (`hive/p8_analytics.hql`):** DDL defines External (`edges_raw_ext`), Managed (`edges_managed`), SNAPPY ORC (`edges_orc`), Partitioned (`node_degrees_part`), and JOIN/GROUP BY queries. *(Pending `hive/evidence/hive_outputs.txt` & Beeline screenshots from Member 3.)*\n")
@@ -171,6 +216,13 @@ def build_markdown(root: Path) -> str:
             for i, r in enumerate(top_pr[:20])
         ]
         lines.append("\n" + md_table(["PR Rank", "Node ID", "PageRank", "In-Degree", "Out-Degree", "In Top-20 In-Deg?"], pr_table))
+        pr_only_ids = [f"`{r['node_id']}`" for r in top_pr[:20] if r["node_id"] not in in_set]
+        if top_in and pr_only_ids:
+            lines.append(
+                f"\n- **Why They Differ:** Only **{overlap}/20** pages overlap. Node `{top_in[0]['node_id']}` has the highest raw In-Degree (`{int(top_in[0]['in_degree']):,}`), "
+                f"but ranks #4 in PageRank (`{float(top_in[0]['pagerank']):.6e}`), behind `{top_pr[0]['node_id']}` (`{int(top_pr[0]['in_degree']):,}` in-links, PageRank `{float(top_pr[0]['pagerank']):.6e}`), "
+                f"`{top_pr[1]['node_id']}`, and `{top_pr[2]['node_id']}`. Pages {', '.join(pr_only_ids)} enter Top-20 PageRank because backlinks from high-rank, low-out-degree authorities transfer more rank than thousands of links from low-rank hubs."
+            )
         if (charts / "03_top20_pagerank.png").exists():
             lines.append("\n![Top 20 PageRank vs In-Degree](../viz/charts/03_top20_pagerank.png)\n")
     else:
@@ -223,6 +275,13 @@ def build_markdown(root: Path) -> str:
             for r in conv_rows
         ]
         lines.append("\n" + md_table(["Iteration", "L1 Delta", "Dangling Mass", "Duration"], conv_table))
+        first_d = float(conv_rows[0]["l1_delta"])
+        last_d = float(conv_rows[-1]["l1_delta"])
+        tot_t = sum(float(r["duration_sec"]) for r in conv_rows)
+        lines.append(
+            f"\n- **Convergence Rate:** L1 delta dropped by **{first_d / last_d:.2f}x** from Iteration 1 (`{first_d:.6f}`) to Iteration {conv_rows[-1]['iteration']} (`{last_d:.6f}`), "
+            f"totaling **{tot_t:.2f} s** across {len(conv_rows)} MapReduce iterations."
+        )
         if (charts / "02_pagerank_convergence.png").exists():
             lines.append("\n![PageRank Convergence](../viz/charts/02_pagerank_convergence.png)\n")
     else:
@@ -252,6 +311,16 @@ def build_markdown(root: Path) -> str:
             ["Full `web-Google` (5.1M edges)", f"{f_blk['degree_job_sec']} s", f"{f_blk['pagerank_10iter_sec']} s", f"{f_tot} s"],
         ]
         lines.append("\n" + md_table(["Dataset Scope", "DegreeCount Job", "PageRank (10 Iter)", "Total Runtime"], scale_table))
+        if isinstance(s_blk.get("counters"), dict) and isinstance(f_blk.get("counters"), dict):
+            sc, fc = s_blk["counters"], f_blk["counters"]
+            ctr_rows = [
+                ["`EDGES_TOTAL`", f"{int(sc['edges_total']):,}", f"{int(fc['edges_total']):,}"],
+                ["`NODES_TOTAL`", f"{int(sc['nodes_total']):,}", f"{int(fc['nodes_total']):,}"],
+                ["`DANGLING_NODES`", f"{int(sc['dangling_nodes']):,}", f"{int(fc['dangling_nodes']):,}"],
+                ["`Map input records`", f"{int(sc['map_input_records']):,}", f"{int(fc['map_input_records']):,}"],
+                ["`Reduce output records`", f"{int(sc['reduce_output_records']):,}", f"{int(fc['reduce_output_records']):,}"],
+            ]
+            lines.append("\n" + md_table(["Hadoop Counter", "10K BFS Sample", "Full web-Google"], ctr_rows))
         if (charts / "04_scale_benchmark.png").exists():
             lines.append("\n![Scale Benchmark](../viz/charts/04_scale_benchmark.png)\n")
     else:
@@ -275,6 +344,8 @@ def build_html(root: Path) -> str:
     nx_val = read_json(summary / "networkx_validation.json")
     scale = read_json(summary / "scale_benchmark.json")
     s_blk, f_blk = extract_scale_blocks(scale)
+    mr_ev = parse_mr_evidence(root / "mapreduce" / "evidence" / "mr_counters_and_logs.txt")
+    hive_info = parse_hive_evidence(hive_ev / "hive_outputs.txt")
 
     def chart_block(filename: str, caption: str, pending_msg: str) -> str:
         uri = img_data_uri(charts / filename)
@@ -301,10 +372,19 @@ def build_html(root: Path) -> str:
 
     if top_pr:
         in_set = {r["node_id"] for r in top_in[:20]}
-        q1_html = html_table(
+        overlap = len({r["node_id"] for r in top_pr[:20]} & in_set)
+        pr_only_ids = [f"<code>{r['node_id']}</code>" for r in top_pr[:20] if r["node_id"] not in in_set]
+        q1_html = f"<p><strong>Overlap between Top-20 PageRank and Top-20 In-Degree:</strong> {overlap}/20 pages appear in both lists.</p>"
+        q1_html += html_table(
             ["PR Rank", "Node ID", "PageRank", "In-Degree", "Out-Degree", "Top-20 In-Deg?"],
             [[str(i + 1), r["node_id"], f"{float(r['pagerank']):.6e}", f"{int(r['in_degree']):,}", f"{int(r['out_degree']):,}", "Yes" if r["node_id"] in in_set else "No"] for i, r in enumerate(top_pr[:20])],
         )
+        if top_in and pr_only_ids:
+            q1_html += (
+                f"<p><strong>Why They Differ:</strong> Node <code>{top_in[0]['node_id']}</code> has the highest raw in-degree ({int(top_in[0]['in_degree']):,}) "
+                f"but ranks #4 in PageRank (<code>{float(top_in[0]['pagerank']):.6e}</code>), behind <code>{top_pr[0]['node_id']}</code> ({int(top_pr[0]['in_degree']):,} in-links, "
+                f"<code>{float(top_pr[0]['pagerank']):.6e}</code>). Pages {', '.join(pr_only_ids)} enter Top-20 PageRank via higher-authority backlinks.</p>"
+            )
         q1_html += chart_block("03_top20_pagerank.png", "Figure 2: Top 20 PageRank Web Pages vs In-Degree (Q1)", "Pending 03_top20_pagerank.png")
     elif top_in:
         q1_html = (
@@ -349,7 +429,20 @@ def build_html(root: Path) -> str:
                 ["10K BFS Sample", f"{s_blk['degree_job_sec']} s", f"{s_blk['pagerank_10iter_sec']} s", f"{s_tot} s"],
                 ["Full web-Google (5.1M edges)", f"{f_blk['degree_job_sec']} s", f"{f_blk['pagerank_10iter_sec']} s", f"{f_tot} s"],
             ],
-        ) + chart_block("04_scale_benchmark.png", "Figure 5: Scale Test (10K Sample vs Full web-Google)", "Pending 04_scale_benchmark.png")
+        )
+        if isinstance(s_blk.get("counters"), dict) and isinstance(f_blk.get("counters"), dict):
+            sc, fc = s_blk["counters"], f_blk["counters"]
+            scale_html += html_table(
+                ["Hadoop Counter", "10K BFS Sample", "Full web-Google"],
+                [
+                    ["EDGES_TOTAL", f"{int(sc['edges_total']):,}", f"{int(fc['edges_total']):,}"],
+                    ["NODES_TOTAL", f"{int(sc['nodes_total']):,}", f"{int(fc['nodes_total']):,}"],
+                    ["DANGLING_NODES", f"{int(sc['dangling_nodes']):,}", f"{int(fc['dangling_nodes']):,}"],
+                    ["Map input records", f"{int(sc['map_input_records']):,}", f"{int(fc['map_input_records']):,}"],
+                    ["Reduce output records", f"{int(sc['reduce_output_records']):,}", f"{int(fc['reduce_output_records']):,}"],
+                ],
+            )
+        scale_html += chart_block("04_scale_benchmark.png", "Figure 5: Scale Test (10K Sample vs Full web-Google)", "Pending 04_scale_benchmark.png")
     else:
         scale_html = '<div class="pending-box">Pending output/summary/scale_benchmark.json and viz/charts/04_scale_benchmark.png (Member 3).</div>'
 
@@ -359,11 +452,29 @@ def build_html(root: Path) -> str:
         "Pending viz/charts/01_degree_distribution_loglog.png",
     )
 
-    hive_status = (
-        "Hive query outputs captured in <code>hive/evidence/hive_outputs.txt</code>."
-        if (hive_ev / "hive_outputs.txt").exists()
-        else "Hive DDL (External, Managed, SNAPPY ORC, Partitioned, JOIN+GROUP BY) implemented in <code>hive/p8_analytics.hql</code>; execution evidence pending from Member 3."
-    )
+    if hive_info and hive_info.get("text_bytes") and hive_info.get("orc_bytes"):
+        tb, ob = hive_info["text_bytes"], hive_info["orc_bytes"]
+        sav = 100.0 * (1.0 - ob / tb)
+        hive_status = (
+            f"Executed External, Managed (<code>{tb:,} B</code> / 67.0 M), SNAPPY ORC (<code>{ob:,} B</code> / 30.0 M — <strong>{sav:.2f}% savings</strong>), "
+            "Partitioned (<code>full</code> + <code>sample</code>), and JOIN/GROUP BY queries in <code>hive/evidence/hive_outputs.txt</code>."
+        )
+    else:
+        hive_status = (
+            "Hive query outputs captured in <code>hive/evidence/hive_outputs.txt</code>."
+            if (hive_ev / "hive_outputs.txt").exists()
+            else "Hive DDL (External, Managed, SNAPPY ORC, Partitioned, JOIN+GROUP BY) implemented in <code>hive/p8_analytics.hql</code>; execution evidence pending from Member 3."
+        )
+
+    mr_comb_html = ""
+    if mr_ev and mr_ev.get("sample_combine") and mr_ev.get("full_combine"):
+        s_in, s_out = mr_ev["sample_combine"]
+        f_in, f_out = mr_ev["full_combine"]
+        mr_comb_html = (
+            f"<li><strong>Combiner Efficiency (<code>mr_counters_and_logs.txt</code>):</strong> "
+            f"10K <code>DegreeCombiner</code> reduced shuffle records {s_in:,} &rarr; {s_out:,} ({100.0 * (1.0 - s_out / s_in):.2f}%); "
+            f"Full dataset reduced {f_in:,} &rarr; {f_out:,} ({100.0 * (1.0 - f_out / f_in):.2f}%).</li>"
+        )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -421,6 +532,7 @@ def build_html(root: Path) -> str:
   <ul>
     <li><strong>MapReduce Job 1 (<code>DegreeCountDriver</code>):</strong> Map-side <code>DegreeCombiner</code>, <code>NodeHashPartitioner</code>, and Hadoop Counters (<code>EDGES_TOTAL</code>, <code>NODES_TOTAL</code>, <code>DANGLING_NODES</code>).</li>
     <li><strong>MapReduce Job 2 (<code>PageRankDriver</code>):</strong> <code>d = 0.85</code>, 10 iterations with dangling-node mass redistribution and scaled L1 delta tracking. Verified local run (<code>DEC-007</code>): 875,713 positive scores summing to <code>0.999998720</code>.</li>
+    {mr_comb_html}
     <li><strong>Apache Pig (<code>pig/degree_analysis.pig</code>):</strong> 9 operators + <code>COUNT</code> &amp; <code>LOG10</code>; verified 123 sample bins and 706 full degree bins.</li>
     <li><strong>Apache Hive:</strong> {hive_status}</li>
   </ul>
@@ -473,6 +585,8 @@ def compile_pdf_reportlab(root: Path, pdf_path: Path) -> bool:
     nx_val = read_json(summary / "networkx_validation.json")
     scale = read_json(summary / "scale_benchmark.json")
     s_blk, f_blk = extract_scale_blocks(scale)
+    mr_ev = parse_mr_evidence(root / "mapreduce" / "evidence" / "mr_counters_and_logs.txt")
+    hive_info = parse_hive_evidence(hive_ev / "hive_outputs.txt")
 
     doc = SimpleDocTemplate(
         str(pdf_path),
@@ -566,11 +680,33 @@ def compile_pdf_reportlab(root: Path, pdf_path: Path) -> bool:
 
     # Section 3 & 4
     story.append(Paragraph("3. Java MapReduce &amp; 4. Apache Pig / Hive Analytics", h2_s))
+    mr_comb_line = ""
+    if mr_ev and mr_ev.get("sample_combine") and mr_ev.get("full_combine"):
+        s_in, s_out = mr_ev["sample_combine"]
+        f_in, f_out = mr_ev["full_combine"]
+        mr_comb_line = (
+            f"&bull; <b>Combiner Efficiency (mr_counters_and_logs.txt):</b> "
+            f"10K sample reduced shuffle records {s_in:,} &rarr; {s_out:,} ({100.0 * (1.0 - s_out / s_in):.2f}%); "
+            f"Full dataset reduced {f_in:,} &rarr; {f_out:,} ({100.0 * (1.0 - f_out / f_in):.2f}%).<br/>"
+        )
+    if hive_info and hive_info.get("text_bytes") and hive_info.get("orc_bytes"):
+        tb, ob = hive_info["text_bytes"], hive_info["orc_bytes"]
+        sav = 100.0 * (1.0 - ob / tb)
+        hive_line = (
+            f"&bull; <b>Apache Hive (hive_outputs.txt):</b> External, Managed ({tb:,} B / 67.0 M), "
+            f"SNAPPY ORC ({ob:,} B / 30.0 M — {sav:.2f}% compression savings across 5,105,039 rows), "
+            f"Partitioned (full + sample), and JOIN+GROUP BY queries verified."
+        )
+    elif (hive_ev / "hive_outputs.txt").exists():
+        hive_line = "&bull; <b>Apache Hive:</b> Query outputs verified in hive/evidence/hive_outputs.txt."
+    else:
+        hive_line = "&bull; <b>Apache Hive:</b> External, Managed, SNAPPY ORC, Partitioned, and JOIN+GROUP BY DDL ready in hive/p8_analytics.hql."
     story.append(Paragraph(
         "&bull; <b>Job 1 (DegreeCountDriver):</b> Map-side DegreeCombiner, NodeHashPartitioner, and Hadoop Counters (EDGES_TOTAL, NODES_TOTAL, DANGLING_NODES).<br/>"
         "&bull; <b>Job 2 (PageRankDriver):</b> Iterative PageRank (d = 0.85, 10 iterations) with uniform dangling-mass redistribution and scaled L1 convergence tracking. Verified local run (DEC-007): 875,713 positive scores summing to 0.999998720.<br/>"
-        "&bull; <b>Apache Pig (pig/degree_analysis.pig):</b> 9 operators + COUNT &amp; LOG10; verified 123 sample bins and 706 full degree bins.<br/>"
-        + ("&bull; <b>Apache Hive:</b> Query outputs verified in hive/evidence/hive_outputs.txt." if (hive_ev / "hive_outputs.txt").exists() else "&bull; <b>Apache Hive:</b> External, Managed, SNAPPY ORC, Partitioned, and JOIN+GROUP BY DDL ready in hive/p8_analytics.hql (Beeline output pending Member 3)."),
+        + mr_comb_line
+        + "&bull; <b>Apache Pig (pig/degree_analysis.pig):</b> 9 operators + COUNT &amp; LOG10; verified 123 sample bins and 706 full degree bins.<br/>"
+        + hive_line,
         body_s,
     ))
 
@@ -585,6 +721,14 @@ def compile_pdf_reportlab(root: Path, pdf_path: Path) -> bool:
         for i, r in enumerate(top_pr[:20]):
             rows.append([str(i + 1), r["node_id"], f"{float(r['pagerank']):.6e}", f"{int(r['in_degree']):,}", f"{int(r['out_degree']):,}", "Yes" if r["node_id"] in in_set else "No"])
         story.append(make_table(rows))
+        pr_only_ids = [r["node_id"] for r in top_pr[:20] if r["node_id"] not in in_set]
+        if top_in and pr_only_ids:
+            story.append(Paragraph(
+                f"<b>Why They Differ:</b> Node {top_in[0]['node_id']} has the highest in-degree ({int(top_in[0]['in_degree']):,}) but ranks #4 in PageRank ({float(top_in[0]['pagerank']):.6e}), "
+                f"behind {top_pr[0]['node_id']} ({int(top_pr[0]['in_degree']):,} in-links, {float(top_pr[0]['pagerank']):.6e}). "
+                f"Nodes {', '.join(pr_only_ids)} enter Top-20 PageRank via backlinks from higher-authority, lower-out-degree pages.",
+                body_s,
+            ))
         add_chart(story, "03_top20_pagerank.png")
     elif top_in:
         story.append(Paragraph(
@@ -622,6 +766,13 @@ def compile_pdf_reportlab(root: Path, pdf_path: Path) -> bool:
         for r in conv_rows:
             rows.append([r["iteration"], f"{float(r['l1_delta']):.9f}", f"{float(r['dangling_mass']):.9f}", f"{float(r['duration_sec']):.3f}"])
         story.append(make_table(rows))
+        first_d = float(conv_rows[0]["l1_delta"])
+        last_d = float(conv_rows[-1]["l1_delta"])
+        tot_t = sum(float(r["duration_sec"]) for r in conv_rows)
+        story.append(Paragraph(
+            f"<b>Convergence Rate:</b> L1 delta dropped by {first_d / last_d:.2f}x from Iteration 1 ({first_d:.6f}) to Iteration {conv_rows[-1]['iteration']} ({last_d:.6f}), totaling {tot_t:.2f} s across {len(conv_rows)} iterations.",
+            body_s,
+        ))
         add_chart(story, "02_pagerank_convergence.png")
     else:
         story.append(Paragraph("Pending output/summary/convergence.csv and 02_pagerank_convergence.png from Member 1's cluster run.", note_s))
@@ -647,6 +798,17 @@ def compile_pdf_reportlab(root: Path, pdf_path: Path) -> bool:
             ["10K BFS Sample", f"{s_blk['degree_job_sec']} s", f"{s_blk['pagerank_10iter_sec']} s", f"{s_tot} s"],
             ["Full web-Google (5.1M edges)", f"{f_blk['degree_job_sec']} s", f"{f_blk['pagerank_10iter_sec']} s", f"{f_tot} s"],
         ]))
+        if isinstance(s_blk.get("counters"), dict) and isinstance(f_blk.get("counters"), dict):
+            sc, fc = s_blk["counters"], f_blk["counters"]
+            story.append(Spacer(1, 4))
+            story.append(make_table([
+                ["Hadoop Counter", "10K BFS Sample", "Full web-Google"],
+                ["EDGES_TOTAL", f"{int(sc['edges_total']):,}", f"{int(fc['edges_total']):,}"],
+                ["NODES_TOTAL", f"{int(sc['nodes_total']):,}", f"{int(fc['nodes_total']):,}"],
+                ["DANGLING_NODES", f"{int(sc['dangling_nodes']):,}", f"{int(fc['dangling_nodes']):,}"],
+                ["Map input records", f"{int(sc['map_input_records']):,}", f"{int(fc['map_input_records']):,}"],
+                ["Reduce output records", f"{int(sc['reduce_output_records']):,}", f"{int(fc['reduce_output_records']):,}"],
+            ]))
         add_chart(story, "04_scale_benchmark.png")
     else:
         story.append(Paragraph("Pending output/summary/scale_benchmark.json and 04_scale_benchmark.png from Member 3.", note_s))
