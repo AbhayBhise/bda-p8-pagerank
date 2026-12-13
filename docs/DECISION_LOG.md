@@ -128,13 +128,35 @@ The existing Java PageRank driver ran ten iterations in Hadoop local mode inside
 
 ---
 
-## DEC-008: Member 4 Visualization, SlatePulse Dashboard & Data-Driven Report Architecture
+## DEC-008: Bake YARN ResourceManager Hostname, Shuffle Service & IP-Mode DataNode Config into `hadoop.env`
+- **Date:** 2026-12-13
+- **Owner:** Member 1 (Tech Lead)
+- **Decision Made:** Added `YARN_CONF_yarn_resourcemanager_hostname=resourcemanager`, `YARN_CONF_yarn_nodemanager_aux___services=mapreduce_shuffle`, and `HDFS_CONF_dfs_client_use_datanode_hostname=false` directly into `infrastructure/hadoop.env`.
+- **Reason / Rationale:** Without `yarn.resourcemanager.hostname=resourcemanager`, `bda-client` defaulted to `0.0.0.0:8032` (`UnsetHostnameOrPort`) when submitting YARN jobs, and without `mapreduce_shuffle`, NodeManager could not serve map outputs. Baking these into `hadoop.env` makes every fresh `docker compose up` work out-of-the-box without manual `sed` or `docker run` overrides.
+- **Affected Areas / Files:** `infrastructure/hadoop.env`, `scripts/run_member1_mr.sh`.
+- **Verification Status:** Verified via container recreation (`docker compose up -d`).
+---
+
+## DEC-009: Hive Warehouse Tuning, Summary Export & Counter-Aware Scale Benchmarking
+- **Date:** 2026-12-13
+- **Owner:** Member 3 (Data Warehousing & Validation)
+- **Decision Made:**
+  1. **Hive Storage & Partitioning (`hive/p8_analytics.hql`):** Added `ANALYZE TABLE ... COMPUTE STATISTICS` and `DESCRIBE FORMATTED` on both `edges_managed` (TEXTFILE) and `edges_orc` (ORC + SNAPPY) to capture row/size compression metrics; populated both `dataset_scope='full'` and `dataset_scope='sample'` partitions in `node_degrees_part`; and updated Q3 to compute both `in_count` and `out_count` via `FULL OUTER JOIN` for direct compatibility with `degree_distribution.csv`.
+  2. **Automated Summary Export (`hive/export_hive_outputs.sh`):** Added a Beeline + HDFS runner that captures `hive/evidence/hive_outputs.txt` (including `hdfs dfs -du -s -h` ORC vs Text comparison) and exports `top20_pagerank.csv`, `top20_indegree.csv`, `degree_distribution.csv`, and `dangling_summary.json` matching `docs/INTERFACE_CONTRACTS.md`.
+  3. **Scale Test Counter Extraction (`benchmarks/scale_test.sh`):** Extended `run_timed` to tee Hadoop job logs to `benchmarks/logs/` and parse `EDGES_TOTAL`, `NODES_TOTAL`, `DANGLING_NODES`, `Map input records`, and `Reduce output records` into `output/summary/scale_benchmark.json` while preserving existing timing keys for `viz/generate_charts.py` and `dashboard/index.html`.
+- **Reason / Rationale:** Ensures all exam rubric requirements (ORC vs Text size comparison, multi-partition table, exported CSV/JSON summaries, and Hadoop counters in scale benchmarks) are produced automatically with zero manual post-processing.
+- **Affected Areas / Files:** `hive/p8_analytics.hql`, `hive/export_hive_outputs.sh`, `validation/test_networkx_pagerank.py`, `benchmarks/scale_test.sh`, `docs/DECISION_LOG.md`.
+- **Verification Status:** Executed on Docker cluster (`bda-client` + `hive-server`); all Hive queries, NetworkX 10K validation (`Spearman rho = 0.99989`), and scale benchmarks verified with zero errors.
+
+---
+
+## DEC-010: Member 4 Visualization, SlatePulse Dashboard & Data-Driven Report Architecture
 - **Date:** 2026-12-13
 - **Owner:** Member 4 (Visualization, Frontend & Technical Reporting)
 - **Decision Made:**
   1. **5-Chart 300-DPI Matplotlib Suite (`viz/generate_charts.py`):** Expanded the chart pipeline to all 5 required figures (`01_degree_distribution_loglog.png`, `02_pagerank_convergence.png`, `03_top20_pagerank.png` dual-panel PR vs In-Degree, `04_scale_benchmark.png`, and `05_networkx_validation.png` scatter + Top-20 rank curve) with graceful skip handling when upstream summary files are pending.
   2. **Schema Compatibility Across Modules:** Handled both `INTERFACE_CONTRACTS.md` (`sample`/`full`, `nodes`) and actual producer outputs from `benchmarks/scale_test.sh` (`sample_10k`/`full_web_google`) and `validation/networkx_pagerank.py` (`top20_comparison`) without modifying Member 1/3 files.
   3. **SlatePulse Interactive Dashboard (`dashboard/index.html`):** Applied the `DEC-006` SlatePulse dark-slate (`#0F172A`, `#06B6D4`, Inter + JetBrains Mono `tabular-nums`) layout, adding the Total Edges KPI card, interactive Log-Log Degree Distribution Chart.js plot (In-Degree/Out-Degree/Both toggle), Convergence & Scale & NetworkX charts, tabbed Top-20 comparison explorer (`top20_pagerank.csv` vs `top20_indegree.csv`, `top20_outdegree.csv`, NetworkX Top-20), node ID filter, and an offline `output/summary/` directory picker (`webkitdirectory`) for `file://` usage.
-  4. **Data-Driven Report & PDF Pipeline (`report/build_report.py`):** Built a deterministic generator that reads only verified files from `output/summary/`, `hdfs/evidence/`, `hive/evidence/`, and `docs/DECISION_LOG.md` to update `report/REPORT_TEMPLATE.md` and compile `report/BDA_P8_Report.html` + `report/BDA_P8_Report.pdf`, explicitly marking pending upstream outputs rather than fabricating placeholder values.
-- **Affected Areas / Files:** `viz/generate_charts.py`, `viz/test_generate_charts.py`, `viz/charts/01_degree_distribution_loglog.png`, `dashboard/index.html`, `report/build_report.py`, `report/REPORT_TEMPLATE.md`, `report/BDA_P8_Report.html`, `report/BDA_P8_Report.pdf`.
-- **Verification Status:** Verified `viz/generate_charts.py` (1/5 real charts from current `output/summary/`, 5/5 smoke-tested via `viz/test_generate_charts.py`), `report/build_report.py`, and `dashboard/index.html`.
+  4. **Data-Driven Report & PDF Pipeline (`report/build_report.py`):** Built a deterministic generator reading verified outputs from `output/summary/`, `hdfs/evidence/`, `mapreduce/evidence/mr_counters_and_logs.txt`, `hive/evidence/hive_outputs.txt`, and `docs/DECISION_LOG.md` to update `report/REPORT_TEMPLATE.md` and compile `report/BDA_P8_Report.html` + `report/BDA_P8_Report.pdf`.
+- **Affected Areas / Files:** `viz/generate_charts.py`, `viz/test_generate_charts.py`, `viz/charts/*.png`, `dashboard/index.html`, `report/build_report.py`, `report/REPORT_TEMPLATE.md`, `report/BDA_P8_Report.html`, `report/BDA_P8_Report.pdf`.
+- **Verification Status:** Verified all 5 charts, live HTTP dashboard preview, and final PDF generation against merged `origin/main` outputs.

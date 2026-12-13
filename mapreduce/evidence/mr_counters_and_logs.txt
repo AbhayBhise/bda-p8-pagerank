@@ -1,0 +1,2335 @@
+=== 3. Run 10K Sample Degrees & PageRank (10 iterations) ===
+2026-12-13 05:43:04,579 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:43:05,623 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0001
+2026-12-13 05:43:06,017 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:43:06,353 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:43:06,477 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:43:06,943 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:43:06,962 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:43:07,212 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:43:07,239 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0001
+2026-12-13 05:43:07,239 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:43:07,724 INFO conf.Configuration: resource-types.xml not found
+2026-12-13 05:43:07,725 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-13 05:43:08,498 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0001
+2026-12-13 05:43:08,638 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0001/
+2026-12-13 05:43:08,648 INFO mapreduce.Job: Running job: job_1797140557784_0001
+2026-12-13 05:43:20,904 INFO mapreduce.Job: Job job_1797140557784_0001 running in uber mode : false
+2026-12-13 05:43:20,906 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:43:29,046 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:43:35,114 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:43:36,145 INFO mapreduce.Job: Job job_1797140557784_0001 completed successfully
+2026-12-13 05:43:36,253 INFO mapreduce.Job: Counters: 57
+	File System Counters
+		FILE: Number of bytes read=133601
+		FILE: Number of bytes written=723851
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=929484
+		HDFS: Number of bytes written=113595
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4849
+		Total time spent by all reduces in occupied slots (ms)=3250
+		Total time spent by all map tasks (ms)=4849
+		Total time spent by all reduce tasks (ms)=3250
+		Total vcore-milliseconds taken by all map tasks=4849
+		Total vcore-milliseconds taken by all reduce tasks=3250
+		Total megabyte-milliseconds taken by all map tasks=4965376
+		Total megabyte-milliseconds taken by all reduce tasks=3328000
+	Map-Reduce Framework
+		Map input records=67666
+		Map output records=135332
+		Map output bytes=1470690
+		Map output materialized bytes=133601
+		Input split bytes=122
+		Combine input records=135332
+		Combine output records=10000
+		Reduce input groups=10000
+		Reduce shuffle bytes=133601
+		Reduce input records=10000
+		Reduce output records=10000
+		Spilled Records=20000
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=169
+		CPU time spent (ms)=4230
+		Physical memory (bytes) snapshot=536829952
+		Virtual memory (bytes) snapshot=5340684288
+		Total committed heap usage (bytes)=452984832
+		Peak Map Physical memory (bytes)=355696640
+		Peak Map Virtual memory (bytes)=2665439232
+		Peak Reduce Physical memory (bytes)=181133312
+		Peak Reduce Virtual memory (bytes)=2675245056
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.DegreeCountDriver$GraphCounters
+		DANGLING_NODES=1763
+		EDGES_TOTAL=67666
+		NODES_TOTAL=10000
+	File Input Format Counters 
+		Bytes Read=929362
+	File Output Format Counters 
+		Bytes Written=113595
+2026-12-13 05:43:39,323 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:43:40,200 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0002
+2026-12-13 05:43:40,592 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:43:40,841 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:43:40,948 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:43:40,995 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:43:41,016 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:43:41,211 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:43:41,662 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0002
+2026-12-13 05:43:41,662 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:43:42,057 INFO conf.Configuration: resource-types.xml not found
+2026-12-13 05:43:42,058 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-13 05:43:42,818 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0002
+2026-12-13 05:43:42,967 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0002/
+2026-12-13 05:43:42,969 INFO mapreduce.Job: Running job: job_1797140557784_0002
+2026-12-13 05:43:52,195 INFO mapreduce.Job: Job job_1797140557784_0002 running in uber mode : false
+2026-12-13 05:43:52,196 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:44:00,345 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:44:06,406 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:44:06,443 INFO mapreduce.Job: Job job_1797140557784_0002 completed successfully
+2026-12-13 05:44:06,638 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=1732146
+		FILE: Number of bytes written=3920547
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=929484
+		HDFS: Number of bytes written=575005
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4497
+		Total time spent by all reduces in occupied slots (ms)=3182
+		Total time spent by all map tasks (ms)=4497
+		Total time spent by all reduce tasks (ms)=3182
+		Total vcore-milliseconds taken by all map tasks=4497
+		Total vcore-milliseconds taken by all reduce tasks=3182
+		Total megabyte-milliseconds taken by all map tasks=4604928
+		Total megabyte-milliseconds taken by all reduce tasks=3258368
+	Map-Reduce Framework
+		Map input records=67666
+		Map output records=135332
+		Map output bytes=1461476
+		Map output materialized bytes=1732146
+		Input split bytes=122
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=1732146
+		Reduce input records=135332
+		Reduce output records=10000
+		Spilled Records=270664
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=177
+		CPU time spent (ms)=3890
+		Physical memory (bytes) snapshot=612085760
+		Virtual memory (bytes) snapshot=5345071104
+		Total committed heap usage (bytes)=469237760
+		Peak Map Physical memory (bytes)=353443840
+		Peak Map Virtual memory (bytes)=2666995712
+		Peak Reduce Physical memory (bytes)=258641920
+		Peak Reduce Virtual memory (bytes)=2678075392
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_NODES=1763
+		NODES_TOTAL=10000
+	File Input Format Counters 
+		Bytes Read=929362
+	File Output Format Counters 
+		Bytes Written=575005
+2026-12-13 05:44:06,754 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:44:06,829 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0003
+2026-12-13 05:44:06,913 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:07,384 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:44:07,427 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:07,482 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:07,505 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:44:07,581 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:07,623 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0003
+2026-12-13 05:44:07,623 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:44:07,893 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0003
+2026-12-13 05:44:07,906 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0003/
+2026-12-13 05:44:07,906 INFO mapreduce.Job: Running job: job_1797140557784_0003
+2026-12-13 05:44:19,092 INFO mapreduce.Job: Job job_1797140557784_0003 running in uber mode : false
+2026-12-13 05:44:19,092 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:44:27,312 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:44:27,335 INFO mapreduce.Job: Job job_1797140557784_0003 completed successfully
+2026-12-13 05:44:27,388 INFO mapreduce.Job: Counters: 33
+	File System Counters
+		FILE: Number of bytes read=0
+		FILE: Number of bytes written=227747
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=575140
+		HDFS: Number of bytes written=605005
+		HDFS: Number of read operations=7
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4031
+		Total time spent by all reduces in occupied slots (ms)=0
+		Total time spent by all map tasks (ms)=4031
+		Total vcore-milliseconds taken by all map tasks=4031
+		Total megabyte-milliseconds taken by all map tasks=4127744
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=10000
+		Input split bytes=135
+		Spilled Records=0
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=61
+		CPU time spent (ms)=1350
+		Physical memory (bytes) snapshot=223244288
+		Virtual memory (bytes) snapshot=2668154880
+		Total committed heap usage (bytes)=182976512
+		Peak Map Physical memory (bytes)=223244288
+		Peak Map Virtual memory (bytes)=2668154880
+	File Input Format Counters 
+		Bytes Read=575005
+	File Output Format Counters 
+		Bytes Written=605005
+=== PageRank Convergence Log ===
+TotalNodes=10000, DanglingNodes=1763, InitialDanglingMass=0.17630000
+iteration,l1_delta,dangling_mass,duration_sec
+2026-12-13 05:44:27,433 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:44:27,470 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0004
+2026-12-13 05:44:27,535 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:27,575 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:44:27,607 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:27,663 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:27,707 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:44:27,782 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:27,802 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0004
+2026-12-13 05:44:27,802 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:44:28,051 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0004
+2026-12-13 05:44:28,062 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0004/
+2026-12-13 05:44:28,062 INFO mapreduce.Job: Running job: job_1797140557784_0004
+2026-12-13 05:44:40,249 INFO mapreduce.Job: Job job_1797140557784_0004 running in uber mode : false
+2026-12-13 05:44:40,250 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:44:47,339 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:44:53,413 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:44:53,429 INFO mapreduce.Job: Job job_1797140557784_0004 completed successfully
+2026-12-13 05:44:53,497 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=2533588
+		FILE: Number of bytes written=5524331
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=605145
+		HDFS: Number of bytes written=739352
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4422
+		Total time spent by all reduces in occupied slots (ms)=3510
+		Total time spent by all map tasks (ms)=4422
+		Total time spent by all reduce tasks (ms)=3510
+		Total vcore-milliseconds taken by all map tasks=4422
+		Total vcore-milliseconds taken by all reduce tasks=3510
+		Total megabyte-milliseconds taken by all map tasks=4528128
+		Total megabyte-milliseconds taken by all reduce tasks=3594240
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=77666
+		Map output bytes=2377392
+		Map output materialized bytes=2533588
+		Input split bytes=140
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=2533588
+		Reduce input records=77666
+		Reduce output records=10000
+		Spilled Records=155332
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=200
+		CPU time spent (ms)=4250
+		Physical memory (bytes) snapshot=523759616
+		Virtual memory (bytes) snapshot=5345955840
+		Total committed heap usage (bytes)=439877632
+		Peak Map Physical memory (bytes)=294731776
+		Peak Map Virtual memory (bytes)=2665435136
+		Peak Reduce Physical memory (bytes)=229027840
+		Peak Reduce Virtual memory (bytes)=2680520704
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=113751481
+		L1_DELTA_SCALED=728917130
+	File Input Format Counters 
+		Bytes Read=605005
+	File Output Format Counters 
+		Bytes Written=739352
+1,0.728917130,0.113751481,26.125
+2026-12-13 05:44:53,545 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:44:53,567 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0005
+2026-12-13 05:44:53,626 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:53,679 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:44:53,723 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:53,807 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:53,842 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:44:53,920 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:44:53,943 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0005
+2026-12-13 05:44:53,943 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:44:54,199 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0005
+2026-12-13 05:44:54,213 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0005/
+2026-12-13 05:44:54,213 INFO mapreduce.Job: Running job: job_1797140557784_0005
+2026-12-13 05:45:06,417 INFO mapreduce.Job: Job job_1797140557784_0005 running in uber mode : false
+2026-12-13 05:45:06,417 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:45:14,617 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:45:19,672 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:45:19,688 INFO mapreduce.Job: Job job_1797140557784_0005 completed successfully
+2026-12-13 05:45:19,743 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=2943691
+		FILE: Number of bytes written=6344537
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=739487
+		HDFS: Number of bytes written=748030
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4517
+		Total time spent by all reduces in occupied slots (ms)=2737
+		Total time spent by all map tasks (ms)=4517
+		Total time spent by all reduce tasks (ms)=2737
+		Total vcore-milliseconds taken by all map tasks=4517
+		Total vcore-milliseconds taken by all reduce tasks=2737
+		Total megabyte-milliseconds taken by all map tasks=4625408
+		Total megabyte-milliseconds taken by all reduce tasks=2802688
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=77666
+		Map output bytes=2787095
+		Map output materialized bytes=2943691
+		Input split bytes=135
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=2943691
+		Reduce input records=77666
+		Reduce output records=10000
+		Spilled Records=155332
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=166
+		CPU time spent (ms)=3770
+		Physical memory (bytes) snapshot=587034624
+		Virtual memory (bytes) snapshot=5344333824
+		Total committed heap usage (bytes)=460324864
+		Peak Map Physical memory (bytes)=355262464
+		Peak Map Virtual memory (bytes)=2665496576
+		Peak Reduce Physical memory (bytes)=231772160
+		Peak Reduce Virtual memory (bytes)=2678837248
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=101961858
+		L1_DELTA_SCALED=300120975
+	File Input Format Counters 
+		Bytes Read=739352
+	File Output Format Counters 
+		Bytes Written=748030
+2,0.300120975,0.101961858,26.239
+2026-12-13 05:45:19,786 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:45:19,818 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0006
+2026-12-13 05:45:19,869 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:45:19,908 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:45:19,941 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:45:19,983 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:45:20,407 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:45:20,462 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:45:20,478 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0006
+2026-12-13 05:45:20,478 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:45:20,742 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0006
+2026-12-13 05:45:20,755 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0006/
+2026-12-13 05:45:20,755 INFO mapreduce.Job: Running job: job_1797140557784_0006
+2026-12-13 05:45:31,941 INFO mapreduce.Job: Job job_1797140557784_0006 running in uber mode : false
+2026-12-13 05:45:31,941 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:45:40,075 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:45:46,134 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:45:46,157 INFO mapreduce.Job: Job job_1797140557784_0006 completed successfully
+2026-12-13 05:45:46,249 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=2969134
+		FILE: Number of bytes written=6395423
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=748165
+		HDFS: Number of bytes written=748273
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4319
+		Total time spent by all reduces in occupied slots (ms)=3367
+		Total time spent by all map tasks (ms)=4319
+		Total time spent by all reduce tasks (ms)=3367
+		Total vcore-milliseconds taken by all map tasks=4319
+		Total vcore-milliseconds taken by all reduce tasks=3367
+		Total megabyte-milliseconds taken by all map tasks=4422656
+		Total megabyte-milliseconds taken by all reduce tasks=3447808
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=77666
+		Map output bytes=2812521
+		Map output materialized bytes=2969134
+		Input split bytes=135
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=2969134
+		Reduce input records=77666
+		Reduce output records=10000
+		Spilled Records=155332
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=165
+		CPU time spent (ms)=4300
+		Physical memory (bytes) snapshot=609656832
+		Virtual memory (bytes) snapshot=5340450816
+		Total committed heap usage (bytes)=473432064
+		Peak Map Physical memory (bytes)=356159488
+		Peak Map Virtual memory (bytes)=2666737664
+		Peak Reduce Physical memory (bytes)=253689856
+		Peak Reduce Virtual memory (bytes)=2673713152
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=99701744
+		L1_DELTA_SCALED=123771008
+	File Input Format Counters 
+		Bytes Read=748030
+	File Output Format Counters 
+		Bytes Written=748273
+3,0.123771008,0.099701744,26.517
+2026-12-13 05:45:46,327 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:45:46,369 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0007
+2026-12-13 05:45:46,428 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:45:46,485 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:45:46,531 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:45:46,589 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:45:46,617 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:45:46,669 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:45:46,696 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0007
+2026-12-13 05:45:46,696 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:45:46,965 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0007
+2026-12-13 05:45:46,982 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0007/
+2026-12-13 05:45:46,983 INFO mapreduce.Job: Running job: job_1797140557784_0007
+2026-12-13 05:45:59,180 INFO mapreduce.Job: Job job_1797140557784_0007 running in uber mode : false
+2026-12-13 05:45:59,181 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:46:07,412 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:46:12,458 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:46:12,476 INFO mapreduce.Job: Job job_1797140557784_0007 completed successfully
+2026-12-13 05:46:12,557 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=2969781
+		FILE: Number of bytes written=6396717
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=748408
+		HDFS: Number of bytes written=748365
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4250
+		Total time spent by all reduces in occupied slots (ms)=2662
+		Total time spent by all map tasks (ms)=4250
+		Total time spent by all reduce tasks (ms)=2662
+		Total vcore-milliseconds taken by all map tasks=4250
+		Total vcore-milliseconds taken by all reduce tasks=2662
+		Total megabyte-milliseconds taken by all map tasks=4352000
+		Total megabyte-milliseconds taken by all reduce tasks=2725888
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=77666
+		Map output bytes=2813173
+		Map output materialized bytes=2969781
+		Input split bytes=135
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=2969781
+		Reduce input records=77666
+		Reduce output records=10000
+		Spilled Records=155332
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=154
+		CPU time spent (ms)=3760
+		Physical memory (bytes) snapshot=591196160
+		Virtual memory (bytes) snapshot=5340848128
+		Total committed heap usage (bytes)=459800576
+		Peak Map Physical memory (bytes)=355143680
+		Peak Map Virtual memory (bytes)=2667061248
+		Peak Reduce Physical memory (bytes)=236052480
+		Peak Reduce Virtual memory (bytes)=2673786880
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=97863478
+		L1_DELTA_SCALED=58703393
+	File Input Format Counters 
+		Bytes Read=748273
+	File Output Format Counters 
+		Bytes Written=748365
+4,0.058703393,0.097863478,26.307
+2026-12-13 05:46:12,617 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:46:12,649 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0008
+2026-12-13 05:46:12,702 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:46:13,154 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:46:13,192 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:46:13,641 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:46:14,066 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:46:14,113 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:46:14,144 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0008
+2026-12-13 05:46:14,144 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:46:14,405 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0008
+2026-12-13 05:46:14,415 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0008/
+2026-12-13 05:46:14,415 INFO mapreduce.Job: Running job: job_1797140557784_0008
+2026-12-13 05:46:25,603 INFO mapreduce.Job: Job job_1797140557784_0008 running in uber mode : false
+2026-12-13 05:46:25,606 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:46:33,719 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:46:38,765 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:46:38,784 INFO mapreduce.Job: Job job_1797140557784_0008 completed successfully
+2026-12-13 05:46:38,907 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=2968566
+		FILE: Number of bytes written=6394287
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=748500
+		HDFS: Number of bytes written=748390
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4519
+		Total time spent by all reduces in occupied slots (ms)=2547
+		Total time spent by all map tasks (ms)=4519
+		Total time spent by all reduce tasks (ms)=2547
+		Total vcore-milliseconds taken by all map tasks=4519
+		Total vcore-milliseconds taken by all reduce tasks=2547
+		Total megabyte-milliseconds taken by all map tasks=4627456
+		Total megabyte-milliseconds taken by all reduce tasks=2608128
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=77666
+		Map output bytes=2811951
+		Map output materialized bytes=2968566
+		Input split bytes=135
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=2968566
+		Reduce input records=77666
+		Reduce output records=10000
+		Spilled Records=155332
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=183
+		CPU time spent (ms)=4060
+		Physical memory (bytes) snapshot=606507008
+		Virtual memory (bytes) snapshot=5344124928
+		Total committed heap usage (bytes)=480772096
+		Peak Map Physical memory (bytes)=352894976
+		Peak Map Virtual memory (bytes)=2667261952
+		Peak Reduce Physical memory (bytes)=253612032
+		Peak Reduce Virtual memory (bytes)=2676862976
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=96274333
+		L1_DELTA_SCALED=33021192
+	File Input Format Counters 
+		Bytes Read=748365
+	File Output Format Counters 
+		Bytes Written=748390
+5,0.033021192,0.096274333,26.346
+2026-12-13 05:46:38,960 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:46:38,978 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0009
+2026-12-13 05:46:39,021 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:46:39,063 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:46:39,103 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:46:39,154 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:46:39,573 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:46:39,619 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:46:39,645 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0009
+2026-12-13 05:46:39,645 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:46:39,902 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0009
+2026-12-13 05:46:39,910 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0009/
+2026-12-13 05:46:39,910 INFO mapreduce.Job: Running job: job_1797140557784_0009
+2026-12-13 05:46:52,071 INFO mapreduce.Job: Job job_1797140557784_0009 running in uber mode : false
+2026-12-13 05:46:52,071 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:47:00,180 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:47:05,236 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:47:06,261 INFO mapreduce.Job: Job job_1797140557784_0009 completed successfully
+2026-12-13 05:47:06,325 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=2968202
+		FILE: Number of bytes written=6393559
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=748525
+		HDFS: Number of bytes written=748453
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4528
+		Total time spent by all reduces in occupied slots (ms)=3090
+		Total time spent by all map tasks (ms)=4528
+		Total time spent by all reduce tasks (ms)=3090
+		Total vcore-milliseconds taken by all map tasks=4528
+		Total vcore-milliseconds taken by all reduce tasks=3090
+		Total megabyte-milliseconds taken by all map tasks=4636672
+		Total megabyte-milliseconds taken by all reduce tasks=3164160
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=77666
+		Map output bytes=2811594
+		Map output materialized bytes=2968202
+		Input split bytes=135
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=2968202
+		Reduce input records=77666
+		Reduce output records=10000
+		Spilled Records=155332
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=199
+		CPU time spent (ms)=4450
+		Physical memory (bytes) snapshot=593285120
+		Virtual memory (bytes) snapshot=5342687232
+		Total committed heap usage (bytes)=454033408
+		Peak Map Physical memory (bytes)=356683776
+		Peak Map Virtual memory (bytes)=2668208128
+		Peak Reduce Physical memory (bytes)=236601344
+		Peak Reduce Virtual memory (bytes)=2674479104
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=95477597
+		L1_DELTA_SCALED=21371914
+	File Input Format Counters 
+		Bytes Read=748390
+	File Output Format Counters 
+		Bytes Written=748453
+6,0.021371914,0.095477597,27.414
+2026-12-13 05:47:06,372 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:47:06,426 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0010
+2026-12-13 05:47:06,484 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:47:06,529 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:47:06,564 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:47:06,611 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:47:06,628 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:47:06,682 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:47:06,702 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0010
+2026-12-13 05:47:06,703 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:47:07,362 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0010
+2026-12-13 05:47:07,371 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0010/
+2026-12-13 05:47:07,371 INFO mapreduce.Job: Running job: job_1797140557784_0010
+2026-12-13 05:47:19,545 INFO mapreduce.Job: Job job_1797140557784_0010 running in uber mode : false
+2026-12-13 05:47:19,546 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:47:26,636 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:47:32,683 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:47:32,696 INFO mapreduce.Job: Job job_1797140557784_0010 completed successfully
+2026-12-13 05:47:32,759 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=2969154
+		FILE: Number of bytes written=6395463
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=748588
+		HDFS: Number of bytes written=748665
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4505
+		Total time spent by all reduces in occupied slots (ms)=2928
+		Total time spent by all map tasks (ms)=4505
+		Total time spent by all reduce tasks (ms)=2928
+		Total vcore-milliseconds taken by all map tasks=4505
+		Total vcore-milliseconds taken by all reduce tasks=2928
+		Total megabyte-milliseconds taken by all map tasks=4613120
+		Total megabyte-milliseconds taken by all reduce tasks=2998272
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=77666
+		Map output bytes=2812541
+		Map output materialized bytes=2969154
+		Input split bytes=135
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=2969154
+		Reduce input records=77666
+		Reduce output records=10000
+		Spilled Records=155332
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=138
+		CPU time spent (ms)=3980
+		Physical memory (bytes) snapshot=604344320
+		Virtual memory (bytes) snapshot=5346361344
+		Total committed heap usage (bytes)=475529216
+		Peak Map Physical memory (bytes)=352567296
+		Peak Map Virtual memory (bytes)=2667143168
+		Peak Reduce Physical memory (bytes)=251777024
+		Peak Reduce Virtual memory (bytes)=2679218176
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=94871521
+		L1_DELTA_SCALED=15069591
+	File Input Format Counters 
+		Bytes Read=748453
+	File Output Format Counters 
+		Bytes Written=748665
+7,0.015069591,0.094871521,26.431
+2026-12-13 05:47:32,804 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:47:32,849 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0011
+2026-12-13 05:47:32,903 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:47:32,947 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:47:32,990 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:47:33,045 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:47:33,063 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:47:33,104 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:47:33,128 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0011
+2026-12-13 05:47:33,128 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:47:33,370 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0011
+2026-12-13 05:47:33,377 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0011/
+2026-12-13 05:47:33,377 INFO mapreduce.Job: Running job: job_1797140557784_0011
+2026-12-13 05:47:45,541 INFO mapreduce.Job: Job job_1797140557784_0011 running in uber mode : false
+2026-12-13 05:47:45,542 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:47:53,665 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:47:58,707 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:47:59,734 INFO mapreduce.Job: Job job_1797140557784_0011 completed successfully
+2026-12-13 05:47:59,798 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=2969701
+		FILE: Number of bytes written=6396557
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=748800
+		HDFS: Number of bytes written=748355
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4565
+		Total time spent by all reduces in occupied slots (ms)=2495
+		Total time spent by all map tasks (ms)=4565
+		Total time spent by all reduce tasks (ms)=2495
+		Total vcore-milliseconds taken by all map tasks=4565
+		Total vcore-milliseconds taken by all reduce tasks=2495
+		Total megabyte-milliseconds taken by all map tasks=4674560
+		Total megabyte-milliseconds taken by all reduce tasks=2554880
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=77666
+		Map output bytes=2813090
+		Map output materialized bytes=2969701
+		Input split bytes=135
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=2969701
+		Reduce input records=77666
+		Reduce output records=10000
+		Spilled Records=155332
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=154
+		CPU time spent (ms)=3940
+		Physical memory (bytes) snapshot=529498112
+		Virtual memory (bytes) snapshot=5343567872
+		Total committed heap usage (bytes)=439353344
+		Peak Map Physical memory (bytes)=296263680
+		Peak Map Virtual memory (bytes)=2669531136
+		Peak Reduce Physical memory (bytes)=233234432
+		Peak Reduce Virtual memory (bytes)=2674036736
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=94410424
+		L1_DELTA_SCALED=11073615
+	File Input Format Counters 
+		Bytes Read=748665
+	File Output Format Counters 
+		Bytes Written=748355
+8,0.011073615,0.094410424,27.042
+2026-12-13 05:47:59,845 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:47:59,873 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0012
+2026-12-13 05:47:59,953 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:00,019 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:48:00,071 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:00,115 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:00,130 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:48:00,171 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:00,190 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0012
+2026-12-13 05:48:00,190 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:48:00,834 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0012
+2026-12-13 05:48:00,842 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0012/
+2026-12-13 05:48:00,842 INFO mapreduce.Job: Running job: job_1797140557784_0012
+2026-12-13 05:48:11,988 INFO mapreduce.Job: Job job_1797140557784_0012 running in uber mode : false
+2026-12-13 05:48:11,989 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:48:19,095 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:48:24,132 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:48:25,152 INFO mapreduce.Job: Job job_1797140557784_0012 completed successfully
+2026-12-13 05:48:25,205 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=2968415
+		FILE: Number of bytes written=6393985
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=748490
+		HDFS: Number of bytes written=748457
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4220
+		Total time spent by all reduces in occupied slots (ms)=2585
+		Total time spent by all map tasks (ms)=4220
+		Total time spent by all reduce tasks (ms)=2585
+		Total vcore-milliseconds taken by all map tasks=4220
+		Total vcore-milliseconds taken by all reduce tasks=2585
+		Total megabyte-milliseconds taken by all map tasks=4321280
+		Total megabyte-milliseconds taken by all reduce tasks=2647040
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=77666
+		Map output bytes=2811807
+		Map output materialized bytes=2968415
+		Input split bytes=135
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=2968415
+		Reduce input records=77666
+		Reduce output records=10000
+		Spilled Records=155332
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=177
+		CPU time spent (ms)=4140
+		Physical memory (bytes) snapshot=587026432
+		Virtual memory (bytes) snapshot=5338320896
+		Total committed heap usage (bytes)=461373440
+		Peak Map Physical memory (bytes)=353730560
+		Peak Map Virtual memory (bytes)=2664951808
+		Peak Reduce Physical memory (bytes)=233295872
+		Peak Reduce Virtual memory (bytes)=2673369088
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=94073133
+		L1_DELTA_SCALED=8342013
+	File Input Format Counters 
+		Bytes Read=748355
+	File Output Format Counters 
+		Bytes Written=748457
+9,0.008342013,0.094073133,25.400
+2026-12-13 05:48:25,252 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:48:25,275 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0013
+2026-12-13 05:48:25,326 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:25,363 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:48:25,396 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:25,444 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:25,868 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:48:25,916 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:25,936 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0013
+2026-12-13 05:48:25,936 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:48:26,176 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0013
+2026-12-13 05:48:26,185 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0013/
+2026-12-13 05:48:26,185 INFO mapreduce.Job: Running job: job_1797140557784_0013
+2026-12-13 05:48:38,380 INFO mapreduce.Job: Job job_1797140557784_0013 running in uber mode : false
+2026-12-13 05:48:38,381 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:48:45,475 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:48:51,524 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:48:51,540 INFO mapreduce.Job: Job job_1797140557784_0013 completed successfully
+2026-12-13 05:48:51,594 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=2969109
+		FILE: Number of bytes written=6395377
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=748592
+		HDFS: Number of bytes written=748562
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4355
+		Total time spent by all reduces in occupied slots (ms)=2956
+		Total time spent by all map tasks (ms)=4355
+		Total time spent by all reduce tasks (ms)=2956
+		Total vcore-milliseconds taken by all map tasks=4355
+		Total vcore-milliseconds taken by all reduce tasks=2956
+		Total megabyte-milliseconds taken by all map tasks=4459520
+		Total megabyte-milliseconds taken by all reduce tasks=3026944
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=77666
+		Map output bytes=2812495
+		Map output materialized bytes=2969109
+		Input split bytes=135
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=10000
+		Reduce shuffle bytes=2969109
+		Reduce input records=77666
+		Reduce output records=10000
+		Spilled Records=155332
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=138
+		CPU time spent (ms)=4550
+		Physical memory (bytes) snapshot=546115584
+		Virtual memory (bytes) snapshot=5342777344
+		Total committed heap usage (bytes)=450887680
+		Peak Map Physical memory (bytes)=294027264
+		Peak Map Virtual memory (bytes)=2665902080
+		Peak Reduce Physical memory (bytes)=252801024
+		Peak Reduce Virtual memory (bytes)=2677534720
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=93815806
+		L1_DELTA_SCALED=6351863
+	File Input Format Counters 
+		Bytes Read=748457
+	File Output Format Counters 
+		Bytes Written=748562
+10,0.006351863,0.093815806,26.392
+2026-12-13 05:48:51,644 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:48:51,665 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0014
+2026-12-13 05:48:51,713 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:51,747 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:48:51,782 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:51,824 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:51,842 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:48:51,886 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:48:51,908 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0014
+2026-12-13 05:48:51,908 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:48:52,550 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0014
+2026-12-13 05:48:52,558 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0014/
+2026-12-13 05:48:52,559 INFO mapreduce.Job: Running job: job_1797140557784_0014
+2026-12-13 05:49:03,833 INFO mapreduce.Job: Job job_1797140557784_0014 running in uber mode : false
+2026-12-13 05:49:03,833 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:49:11,991 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:49:17,025 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:49:17,039 INFO mapreduce.Job: Job job_1797140557784_0014 completed successfully
+2026-12-13 05:49:17,151 INFO mapreduce.Job: Counters: 54
+	File System Counters
+		FILE: Number of bytes read=168800
+		FILE: Number of bytes written=794687
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=748698
+		HDFS: Number of bytes written=282351
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=4064
+		Total time spent by all reduces in occupied slots (ms)=2347
+		Total time spent by all map tasks (ms)=4064
+		Total time spent by all reduce tasks (ms)=2347
+		Total vcore-milliseconds taken by all map tasks=4064
+		Total vcore-milliseconds taken by all reduce tasks=2347
+		Total megabyte-milliseconds taken by all map tasks=4161536
+		Total megabyte-milliseconds taken by all reduce tasks=2403328
+	Map-Reduce Framework
+		Map input records=10000
+		Map output records=10000
+		Map output bytes=148794
+		Map output materialized bytes=168800
+		Input split bytes=136
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=6540
+		Reduce shuffle bytes=168800
+		Reduce input records=10000
+		Reduce output records=10000
+		Spilled Records=20000
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=133
+		CPU time spent (ms)=2440
+		Physical memory (bytes) snapshot=499847168
+		Virtual memory (bytes) snapshot=5342699520
+		Total committed heap usage (bytes)=450363392
+		Peak Map Physical memory (bytes)=318578688
+		Peak Map Virtual memory (bytes)=2667577344
+		Peak Reduce Physical memory (bytes)=181268480
+		Peak Reduce Virtual memory (bytes)=2675122176
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=748562
+	File Output Format Counters 
+		Bytes Written=282351
+=== 4. Run Full web-Google Degrees & PageRank (10 iterations) ===
+2026-12-13 05:49:19,537 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:49:20,415 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0015
+2026-12-13 05:49:20,669 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:49:21,025 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:49:21,139 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:49:21,197 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:49:21,216 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:49:21,472 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:49:21,507 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0015
+2026-12-13 05:49:21,507 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:49:21,930 INFO conf.Configuration: resource-types.xml not found
+2026-12-13 05:49:21,931 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-13 05:49:22,277 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0015
+2026-12-13 05:49:22,373 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0015/
+2026-12-13 05:49:22,375 INFO mapreduce.Job: Running job: job_1797140557784_0015
+2026-12-13 05:49:31,574 INFO mapreduce.Job: Job job_1797140557784_0015 running in uber mode : false
+2026-12-13 05:49:31,575 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:49:49,818 INFO mapreduce.Job:  map 45% reduce 0%
+2026-12-13 05:49:55,872 INFO mapreduce.Job:  map 53% reduce 0%
+2026-12-13 05:50:01,940 INFO mapreduce.Job:  map 65% reduce 0%
+2026-12-13 05:50:07,010 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:50:15,123 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:50:16,150 INFO mapreduce.Job: Job job_1797140557784_0015 completed successfully
+2026-12-13 05:50:16,296 INFO mapreduce.Job: Counters: 57
+	File System Counters
+		FILE: Number of bytes read=31955810
+		FILE: Number of bytes written=44012636
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=70275003
+		HDFS: Number of bytes written=9848761
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=32252
+		Total time spent by all reduces in occupied slots (ms)=5827
+		Total time spent by all map tasks (ms)=32252
+		Total time spent by all reduce tasks (ms)=5827
+		Total vcore-milliseconds taken by all map tasks=32252
+		Total vcore-milliseconds taken by all reduce tasks=5827
+		Total megabyte-milliseconds taken by all map tasks=33026048
+		Total megabyte-milliseconds taken by all reduce tasks=5966848
+	Map-Reduce Framework
+		Map input records=5105039
+		Map output records=10210078
+		Map output bytes=111115199
+		Map output materialized bytes=11600193
+		Input split bytes=116
+		Combine input records=11765430
+		Combine output records=2431065
+		Reduce input groups=875713
+		Reduce shuffle bytes=11600193
+		Reduce input records=875713
+		Reduce output records=875713
+		Spilled Records=3306778
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=732
+		CPU time spent (ms)=41460
+		Physical memory (bytes) snapshot=832004096
+		Virtual memory (bytes) snapshot=5345325056
+		Total committed heap usage (bytes)=713031680
+		Peak Map Physical memory (bytes)=504467456
+		Peak Map Virtual memory (bytes)=2670497792
+		Peak Reduce Physical memory (bytes)=327536640
+		Peak Reduce Virtual memory (bytes)=2674827264
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.DegreeCountDriver$GraphCounters
+		DANGLING_NODES=136259
+		EDGES_TOTAL=5105039
+		NODES_TOTAL=875713
+	File Input Format Counters 
+		Bytes Read=70274887
+	File Output Format Counters 
+		Bytes Written=9848761
+2026-12-13 05:50:18,799 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:50:19,579 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0016
+2026-12-13 05:50:19,874 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:50:20,271 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:50:20,430 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:50:20,503 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:50:20,520 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:50:20,828 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:50:20,854 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0016
+2026-12-13 05:50:20,854 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:50:21,313 INFO conf.Configuration: resource-types.xml not found
+2026-12-13 05:50:21,314 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-13 05:50:21,674 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0016
+2026-12-13 05:50:21,781 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0016/
+2026-12-13 05:50:21,783 INFO mapreduce.Job: Running job: job_1797140557784_0016
+2026-12-13 05:50:30,959 INFO mapreduce.Job: Job job_1797140557784_0016 running in uber mode : false
+2026-12-13 05:50:30,961 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:50:49,192 INFO mapreduce.Job:  map 45% reduce 0%
+2026-12-13 05:50:55,275 INFO mapreduce.Job:  map 64% reduce 0%
+2026-12-13 05:51:01,368 INFO mapreduce.Job:  map 66% reduce 0%
+2026-12-13 05:51:07,442 INFO mapreduce.Job:  map 90% reduce 0%
+2026-12-13 05:51:09,478 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:51:25,628 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:51:26,661 INFO mapreduce.Job: Job job_1797140557784_0016 completed successfully
+2026-12-13 05:51:26,890 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=261919806
+		FILE: Number of bytes written=393335939
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=70275003
+		HDFS: Number of bytes written=44823439
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=35586
+		Total time spent by all reduces in occupied slots (ms)=14090
+		Total time spent by all map tasks (ms)=35586
+		Total time spent by all reduce tasks (ms)=14090
+		Total vcore-milliseconds taken by all map tasks=35586
+		Total vcore-milliseconds taken by all reduce tasks=14090
+		Total megabyte-milliseconds taken by all map tasks=36440064
+		Total megabyte-milliseconds taken by all reduce tasks=14428160
+	Map-Reduce Framework
+		Map input records=5105039
+		Map output records=10210078
+		Map output bytes=110539732
+		Map output materialized bytes=130959894
+		Input split bytes=116
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=130959894
+		Reduce input records=10210078
+		Reduce output records=875713
+		Spilled Records=30630234
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=524
+		CPU time spent (ms)=51150
+		Physical memory (bytes) snapshot=1013551104
+		Virtual memory (bytes) snapshot=5347225600
+		Total committed heap usage (bytes)=901251072
+		Peak Map Physical memory (bytes)=494055424
+		Peak Map Virtual memory (bytes)=2672992256
+		Peak Reduce Physical memory (bytes)=519520256
+		Peak Reduce Virtual memory (bytes)=2674233344
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_NODES=136259
+		NODES_TOTAL=875713
+	File Input Format Counters 
+		Bytes Read=70274887
+	File Output Format Counters 
+		Bytes Written=44823439
+2026-12-13 05:51:26,962 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:51:27,004 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0017
+2026-12-13 05:51:27,070 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:51:27,134 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:51:27,170 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:51:27,228 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:51:27,250 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:51:27,310 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:51:27,337 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0017
+2026-12-13 05:51:27,337 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:51:27,594 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0017
+2026-12-13 05:51:27,603 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0017/
+2026-12-13 05:51:27,603 INFO mapreduce.Job: Running job: job_1797140557784_0017
+2026-12-13 05:51:44,904 INFO mapreduce.Job: Job job_1797140557784_0017 running in uber mode : false
+2026-12-13 05:51:44,905 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:51:57,109 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:51:58,146 INFO mapreduce.Job: Job job_1797140557784_0017 completed successfully
+2026-12-13 05:51:58,235 INFO mapreduce.Job: Counters: 33
+	File System Counters
+		FILE: Number of bytes read=0
+		FILE: Number of bytes written=227744
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=44823572
+		HDFS: Number of bytes written=60586273
+		HDFS: Number of read operations=7
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=8822
+		Total time spent by all reduces in occupied slots (ms)=0
+		Total time spent by all map tasks (ms)=8822
+		Total vcore-milliseconds taken by all map tasks=8822
+		Total megabyte-milliseconds taken by all map tasks=9033728
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=875713
+		Input split bytes=133
+		Spilled Records=0
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=206
+		CPU time spent (ms)=8480
+		Physical memory (bytes) snapshot=379793408
+		Virtual memory (bytes) snapshot=2672029696
+		Total committed heap usage (bytes)=330825728
+		Peak Map Physical memory (bytes)=379793408
+		Peak Map Virtual memory (bytes)=2672029696
+	File Input Format Counters 
+		Bytes Read=44823439
+	File Output Format Counters 
+		Bytes Written=60586273
+=== PageRank Convergence Log ===
+TotalNodes=875713, DanglingNodes=136259, InitialDanglingMass=0.15559778
+iteration,l1_delta,dangling_mass,duration_sec
+2026-12-13 05:51:58,284 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:51:58,340 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0018
+2026-12-13 05:51:58,498 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:51:58,571 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:51:58,608 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:51:58,665 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:51:58,686 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:51:58,731 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:51:58,754 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0018
+2026-12-13 05:51:58,755 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:51:59,009 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0018
+2026-12-13 05:51:59,018 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0018/
+2026-12-13 05:51:59,019 INFO mapreduce.Job: Running job: job_1797140557784_0018
+2026-12-13 05:52:15,261 INFO mapreduce.Job: Job job_1797140557784_0018 running in uber mode : false
+2026-12-13 05:52:15,262 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:52:33,500 INFO mapreduce.Job:  map 39% reduce 0%
+2026-12-13 05:52:39,574 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-13 05:52:45,646 INFO mapreduce.Job:  map 66% reduce 0%
+2026-12-13 05:52:51,709 INFO mapreduce.Job:  map 73% reduce 0%
+2026-12-13 05:52:56,765 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:53:15,965 INFO mapreduce.Job:  map 100% reduce 93%
+2026-12-13 05:53:17,987 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:53:19,014 INFO mapreduce.Job: Job job_1797140557784_0018 completed successfully
+2026-12-13 05:53:19,077 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=456882720
+		FILE: Number of bytes written=685781242
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=60586411
+		HDFS: Number of bytes written=59968745
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=38955
+		Total time spent by all reduces in occupied slots (ms)=17979
+		Total time spent by all map tasks (ms)=38955
+		Total time spent by all reduce tasks (ms)=17979
+		Total vcore-milliseconds taken by all map tasks=38955
+		Total vcore-milliseconds taken by all reduce tasks=17979
+		Total megabyte-milliseconds taken by all map tasks=39889920
+		Total megabyte-milliseconds taken by all reduce tasks=18410496
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=5980752
+		Map output bytes=216397231
+		Map output materialized bytes=228441351
+		Input split bytes=138
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=228441351
+		Reduce input records=5980752
+		Reduce output records=875713
+		Spilled Records=17942256
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=509
+		CPU time spent (ms)=61940
+		Physical memory (bytes) snapshot=887713792
+		Virtual memory (bytes) snapshot=5345705984
+		Total committed heap usage (bytes)=762839040
+		Peak Map Physical memory (bytes)=492265472
+		Peak Map Virtual memory (bytes)=2669109248
+		Peak Reduce Physical memory (bytes)=395448320
+		Peak Reduce Virtual memory (bytes)=2676596736
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=114895430
+		L1_DELTA_SCALED=876853786
+	File Input Format Counters 
+		Bytes Read=60586273
+	File Output Format Counters 
+		Bytes Written=59968745
+1,0.876853786,0.114895430,80.855
+2026-12-13 05:53:19,134 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:53:19,169 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0019
+2026-12-13 05:53:19,348 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:53:19,396 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:53:19,441 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:53:19,489 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:53:19,506 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:53:19,552 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:53:19,574 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0019
+2026-12-13 05:53:19,574 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:53:19,824 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0019
+2026-12-13 05:53:19,833 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0019/
+2026-12-13 05:53:19,833 INFO mapreduce.Job: Running job: job_1797140557784_0019
+2026-12-13 05:53:35,083 INFO mapreduce.Job: Job job_1797140557784_0019 running in uber mode : false
+2026-12-13 05:53:35,084 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:53:54,322 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-13 05:54:00,382 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-13 05:54:06,469 INFO mapreduce.Job:  map 67% reduce 0%
+2026-12-13 05:54:12,530 INFO mapreduce.Job:  map 78% reduce 0%
+2026-12-13 05:54:16,569 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:54:35,763 INFO mapreduce.Job:  map 100% reduce 88%
+2026-12-13 05:54:39,811 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:54:40,836 INFO mapreduce.Job: Job job_1797140557784_0019 completed successfully
+2026-12-13 05:54:40,913 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=456210750
+		FILE: Number of bytes written=684773263
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=59968878
+		HDFS: Number of bytes written=60093475
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=37755
+		Total time spent by all reduces in occupied slots (ms)=20476
+		Total time spent by all map tasks (ms)=37755
+		Total time spent by all reduce tasks (ms)=20476
+		Total vcore-milliseconds taken by all map tasks=37755
+		Total vcore-milliseconds taken by all reduce tasks=20476
+		Total megabyte-milliseconds taken by all map tasks=38661120
+		Total megabyte-milliseconds taken by all reduce tasks=20967424
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=5980752
+		Map output bytes=216064269
+		Map output materialized bytes=228105366
+		Input split bytes=133
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=228105366
+		Reduce input records=5980752
+		Reduce output records=875713
+		Spilled Records=17942256
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=466
+		CPU time spent (ms)=61390
+		Physical memory (bytes) snapshot=884932608
+		Virtual memory (bytes) snapshot=5351776256
+		Total committed heap usage (bytes)=769654784
+		Peak Map Physical memory (bytes)=486256640
+		Peak Map Virtual memory (bytes)=2670186496
+		Peak Reduce Physical memory (bytes)=398675968
+		Peak Reduce Virtual memory (bytes)=2681589760
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=91950669
+		L1_DELTA_SCALED=358652921
+	File Input Format Counters 
+		Bytes Read=59968745
+	File Output Format Counters 
+		Bytes Written=60093475
+2,0.358652921,0.091950669,81.833
+2026-12-13 05:54:40,969 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:54:41,014 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0020
+2026-12-13 05:54:41,149 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:54:41,191 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:54:41,230 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:54:41,272 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:54:41,718 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:54:41,780 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:54:41,801 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0020
+2026-12-13 05:54:41,801 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:54:42,077 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0020
+2026-12-13 05:54:42,086 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0020/
+2026-12-13 05:54:42,087 INFO mapreduce.Job: Running job: job_1797140557784_0020
+2026-12-13 05:54:58,318 INFO mapreduce.Job: Job job_1797140557784_0020 running in uber mode : false
+2026-12-13 05:54:58,319 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:55:18,579 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-13 05:55:24,637 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-13 05:55:30,710 INFO mapreduce.Job:  map 67% reduce 0%
+2026-12-13 05:55:35,754 INFO mapreduce.Job:  map 78% reduce 0%
+2026-12-13 05:55:40,801 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:55:58,982 INFO mapreduce.Job:  map 100% reduce 92%
+2026-12-13 05:56:02,041 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:56:03,075 INFO mapreduce.Job: Job job_1797140557784_0020 completed successfully
+2026-12-13 05:56:03,181 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=456919868
+		FILE: Number of bytes written=685836942
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=60093608
+		HDFS: Number of bytes written=60083409
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=38769
+		Total time spent by all reduces in occupied slots (ms)=19595
+		Total time spent by all map tasks (ms)=38769
+		Total time spent by all reduce tasks (ms)=19595
+		Total vcore-milliseconds taken by all map tasks=38769
+		Total vcore-milliseconds taken by all reduce tasks=19595
+		Total megabyte-milliseconds taken by all map tasks=39699456
+		Total megabyte-milliseconds taken by all reduce tasks=20065280
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=5980752
+		Map output bytes=216418585
+		Map output materialized bytes=228459925
+		Input split bytes=133
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=228459925
+		Reduce input records=5980752
+		Reduce output records=875713
+		Spilled Records=17942256
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=568
+		CPU time spent (ms)=60930
+		Physical memory (bytes) snapshot=883019776
+		Virtual memory (bytes) snapshot=5348646912
+		Total committed heap usage (bytes)=767033344
+		Peak Map Physical memory (bytes)=485212160
+		Peak Map Virtual memory (bytes)=2669887488
+		Peak Reduce Physical memory (bytes)=397807616
+		Peak Reduce Virtual memory (bytes)=2678759424
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=84028474
+		L1_DELTA_SCALED=170579018
+	File Input Format Counters 
+		Bytes Read=60093475
+	File Output Format Counters 
+		Bytes Written=60083409
+3,0.170579018,0.084028474,82.280
+2026-12-13 05:56:03,275 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:56:03,318 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0021
+2026-12-13 05:56:03,407 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:56:03,856 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:56:03,902 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:56:04,367 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:56:04,798 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:56:04,847 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:56:04,867 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0021
+2026-12-13 05:56:04,868 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:56:05,117 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0021
+2026-12-13 05:56:05,127 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0021/
+2026-12-13 05:56:05,128 INFO mapreduce.Job: Running job: job_1797140557784_0021
+2026-12-13 05:56:20,395 INFO mapreduce.Job: Job job_1797140557784_0021 running in uber mode : false
+2026-12-13 05:56:20,396 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:56:40,798 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-13 05:56:46,872 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-13 05:56:52,937 INFO mapreduce.Job:  map 67% reduce 0%
+2026-12-13 05:56:58,997 INFO mapreduce.Job:  map 74% reduce 0%
+2026-12-13 05:57:03,059 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:57:22,229 INFO mapreduce.Job:  map 100% reduce 94%
+2026-12-13 05:57:24,249 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:57:24,261 INFO mapreduce.Job: Job job_1797140557784_0021 completed successfully
+2026-12-13 05:57:24,313 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=456768790
+		FILE: Number of bytes written=685610325
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=60083542
+		HDFS: Number of bytes written=60098559
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=38898
+		Total time spent by all reduces in occupied slots (ms)=17724
+		Total time spent by all map tasks (ms)=38898
+		Total time spent by all reduce tasks (ms)=17724
+		Total vcore-milliseconds taken by all map tasks=38898
+		Total vcore-milliseconds taken by all reduce tasks=17724
+		Total megabyte-milliseconds taken by all map tasks=39831552
+		Total megabyte-milliseconds taken by all reduce tasks=18149376
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=5980752
+		Map output bytes=216342983
+		Map output materialized bytes=228384386
+		Input split bytes=133
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=228384386
+		Reduce input records=5980752
+		Reduce output records=875713
+		Spilled Records=17942256
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=482
+		CPU time spent (ms)=60800
+		Physical memory (bytes) snapshot=887787520
+		Virtual memory (bytes) snapshot=5342834688
+		Total committed heap usage (bytes)=767033344
+		Peak Map Physical memory (bytes)=487690240
+		Peak Map Virtual memory (bytes)=2668761088
+		Peak Reduce Physical memory (bytes)=400097280
+		Peak Reduce Virtual memory (bytes)=2674073600
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=81425852
+		L1_DELTA_SCALED=91528918
+	File Input Format Counters 
+		Bytes Read=60083409
+	File Output Format Counters 
+		Bytes Written=60098559
+4,0.091528918,0.081425852,81.124
+2026-12-13 05:57:24,366 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:57:24,424 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0022
+2026-12-13 05:57:24,544 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:57:24,599 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:57:24,640 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:57:25,116 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:57:25,145 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:57:25,228 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:57:25,281 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0022
+2026-12-13 05:57:25,281 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:57:25,547 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0022
+2026-12-13 05:57:25,555 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0022/
+2026-12-13 05:57:25,556 INFO mapreduce.Job: Running job: job_1797140557784_0022
+2026-12-13 05:57:40,758 INFO mapreduce.Job: Job job_1797140557784_0022 running in uber mode : false
+2026-12-13 05:57:40,759 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:57:59,974 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-13 05:58:06,025 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-13 05:58:11,080 INFO mapreduce.Job:  map 67% reduce 0%
+2026-12-13 05:58:17,136 INFO mapreduce.Job:  map 83% reduce 0%
+2026-12-13 05:58:21,172 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 05:58:40,363 INFO mapreduce.Job:  map 100% reduce 92%
+2026-12-13 05:58:42,385 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 05:58:43,419 INFO mapreduce.Job: Job job_1797140557784_0022 completed successfully
+2026-12-13 05:58:43,527 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=456859258
+		FILE: Number of bytes written=685746027
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=60098692
+		HDFS: Number of bytes written=59927439
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=37222
+		Total time spent by all reduces in occupied slots (ms)=18921
+		Total time spent by all map tasks (ms)=37222
+		Total time spent by all reduce tasks (ms)=18921
+		Total vcore-milliseconds taken by all map tasks=37222
+		Total vcore-milliseconds taken by all reduce tasks=18921
+		Total megabyte-milliseconds taken by all map tasks=38115328
+		Total megabyte-milliseconds taken by all reduce tasks=19375104
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=5980752
+		Map output bytes=216388248
+		Map output materialized bytes=228429620
+		Input split bytes=133
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=228429620
+		Reduce input records=5980752
+		Reduce output records=875713
+		Spilled Records=17942256
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=463
+		CPU time spent (ms)=60080
+		Physical memory (bytes) snapshot=883851264
+		Virtual memory (bytes) snapshot=5348667392
+		Total committed heap usage (bytes)=767033344
+		Peak Map Physical memory (bytes)=487485440
+		Peak Map Virtual memory (bytes)=2670567424
+		Peak Reduce Physical memory (bytes)=396365824
+		Peak Reduce Virtual memory (bytes)=2678099968
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=79705309
+		L1_DELTA_SCALED=54972491
+	File Input Format Counters 
+		Bytes Read=60098559
+	File Output Format Counters 
+		Bytes Written=59927439
+5,0.054972491,0.079705309,79.214
+2026-12-13 05:58:43,600 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 05:58:43,650 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0023
+2026-12-13 05:58:43,744 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:58:43,799 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 05:58:43,847 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:58:43,911 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:58:43,937 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 05:58:43,994 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 05:58:44,021 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0023
+2026-12-13 05:58:44,022 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 05:58:44,687 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0023
+2026-12-13 05:58:44,696 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0023/
+2026-12-13 05:58:44,696 INFO mapreduce.Job: Running job: job_1797140557784_0023
+2026-12-13 05:59:00,957 INFO mapreduce.Job: Job job_1797140557784_0023 running in uber mode : false
+2026-12-13 05:59:00,957 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 05:59:20,203 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-13 05:59:26,259 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-13 05:59:32,323 INFO mapreduce.Job:  map 67% reduce 0%
+2026-12-13 05:59:38,381 INFO mapreduce.Job:  map 82% reduce 0%
+2026-12-13 05:59:43,449 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 06:00:02,623 INFO mapreduce.Job:  map 100% reduce 94%
+2026-12-13 06:00:04,644 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 06:00:05,673 INFO mapreduce.Job: Job job_1797140557784_0023 completed successfully
+2026-12-13 06:00:05,826 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=455976566
+		FILE: Number of bytes written=684421989
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=59927572
+		HDFS: Number of bytes written=59929818
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=39570
+		Total time spent by all reduces in occupied slots (ms)=18671
+		Total time spent by all map tasks (ms)=39570
+		Total time spent by all reduce tasks (ms)=18671
+		Total vcore-milliseconds taken by all map tasks=39570
+		Total vcore-milliseconds taken by all reduce tasks=18671
+		Total megabyte-milliseconds taken by all map tasks=40519680
+		Total megabyte-milliseconds taken by all reduce tasks=19119104
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=5980752
+		Map output bytes=215947361
+		Map output materialized bytes=227988274
+		Input split bytes=133
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=227988274
+		Reduce input records=5980752
+		Reduce output records=875713
+		Spilled Records=17942256
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=488
+		CPU time spent (ms)=61680
+		Physical memory (bytes) snapshot=885313536
+		Virtual memory (bytes) snapshot=5342785536
+		Total committed heap usage (bytes)=765460480
+		Peak Map Physical memory (bytes)=485928960
+		Peak Map Virtual memory (bytes)=2669166592
+		Peak Reduce Physical memory (bytes)=399384576
+		Peak Reduce Virtual memory (bytes)=2673618944
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=78931764
+		L1_DELTA_SCALED=36756192
+	File Input Format Counters 
+		Bytes Read=59927439
+	File Output Format Counters 
+		Bytes Written=59929818
+6,0.036756192,0.078931764,82.296
+2026-12-13 06:00:05,900 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 06:00:05,935 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0024
+2026-12-13 06:00:05,983 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:00:06,030 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 06:00:06,075 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:00:06,139 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:00:06,165 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 06:00:06,218 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:00:06,252 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0024
+2026-12-13 06:00:06,252 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 06:00:06,493 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0024
+2026-12-13 06:00:06,504 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0024/
+2026-12-13 06:00:06,504 INFO mapreduce.Job: Running job: job_1797140557784_0024
+2026-12-13 06:00:20,691 INFO mapreduce.Job: Job job_1797140557784_0024 running in uber mode : false
+2026-12-13 06:00:20,691 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 06:00:39,906 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-13 06:00:45,961 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-13 06:00:52,026 INFO mapreduce.Job:  map 67% reduce 0%
+2026-12-13 06:00:58,079 INFO mapreduce.Job:  map 84% reduce 0%
+2026-12-13 06:01:03,132 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 06:01:22,314 INFO mapreduce.Job:  map 100% reduce 93%
+2026-12-13 06:01:24,334 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 06:01:24,375 INFO mapreduce.Job: Job job_1797140557784_0024 completed successfully
+2026-12-13 06:01:24,496 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=456618954
+		FILE: Number of bytes written=685385571
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=59929951
+		HDFS: Number of bytes written=59928446
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=38243
+		Total time spent by all reduces in occupied slots (ms)=18737
+		Total time spent by all map tasks (ms)=38243
+		Total time spent by all reduce tasks (ms)=18737
+		Total vcore-milliseconds taken by all map tasks=38243
+		Total vcore-milliseconds taken by all reduce tasks=18737
+		Total megabyte-milliseconds taken by all map tasks=39160832
+		Total megabyte-milliseconds taken by all reduce tasks=19186688
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=5980752
+		Map output bytes=216268508
+		Map output materialized bytes=228309468
+		Input split bytes=133
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=228309468
+		Reduce input records=5980752
+		Reduce output records=875713
+		Spilled Records=17942256
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=473
+		CPU time spent (ms)=59370
+		Physical memory (bytes) snapshot=887377920
+		Virtual memory (bytes) snapshot=5347606528
+		Total committed heap usage (bytes)=765460480
+		Peak Map Physical memory (bytes)=489410560
+		Peak Map Virtual memory (bytes)=2673332224
+		Peak Reduce Physical memory (bytes)=397991936
+		Peak Reduce Virtual memory (bytes)=2674274304
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=78254513
+		L1_DELTA_SCALED=26013967
+	File Input Format Counters 
+		Bytes Read=59929818
+	File Output Format Counters 
+		Bytes Written=59928446
+7,0.026013967,0.078254513,78.680
+2026-12-13 06:01:24,588 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 06:01:24,643 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0025
+2026-12-13 06:01:24,714 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:01:24,750 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 06:01:24,783 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:01:24,825 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:01:24,838 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 06:01:24,881 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:01:24,901 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0025
+2026-12-13 06:01:24,901 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 06:01:25,549 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0025
+2026-12-13 06:01:25,562 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0025/
+2026-12-13 06:01:25,562 INFO mapreduce.Job: Running job: job_1797140557784_0025
+2026-12-13 06:01:41,869 INFO mapreduce.Job: Job job_1797140557784_0025 running in uber mode : false
+2026-12-13 06:01:41,869 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 06:02:02,163 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-13 06:02:08,227 INFO mapreduce.Job:  map 50% reduce 0%
+2026-12-13 06:02:14,294 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-13 06:02:20,346 INFO mapreduce.Job:  map 67% reduce 0%
+2026-12-13 06:02:25,417 INFO mapreduce.Job:  map 90% reduce 0%
+2026-12-13 06:02:29,453 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 06:02:47,605 INFO mapreduce.Job:  map 100% reduce 93%
+2026-12-13 06:02:49,632 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 06:02:50,657 INFO mapreduce.Job: Job job_1797140557784_0025 completed successfully
+2026-12-13 06:02:50,750 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=456262868
+		FILE: Number of bytes written=684851442
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=59928579
+		HDFS: Number of bytes written=59935939
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=43703
+		Total time spent by all reduces in occupied slots (ms)=18424
+		Total time spent by all map tasks (ms)=43703
+		Total time spent by all reduce tasks (ms)=18424
+		Total vcore-milliseconds taken by all map tasks=43703
+		Total vcore-milliseconds taken by all reduce tasks=18424
+		Total megabyte-milliseconds taken by all map tasks=44751872
+		Total megabyte-milliseconds taken by all reduce tasks=18866176
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=5980752
+		Map output bytes=216090516
+		Map output materialized bytes=228131425
+		Input split bytes=133
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=228131425
+		Reduce input records=5980752
+		Reduce output records=875713
+		Spilled Records=17942256
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=471
+		CPU time spent (ms)=65990
+		Physical memory (bytes) snapshot=883372032
+		Virtual memory (bytes) snapshot=5347979264
+		Total committed heap usage (bytes)=762839040
+		Peak Map Physical memory (bytes)=488288256
+		Peak Map Virtual memory (bytes)=2669924352
+		Peak Reduce Physical memory (bytes)=395083776
+		Peak Reduce Virtual memory (bytes)=2678054912
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=77888900
+		L1_DELTA_SCALED=19323796
+	File Input Format Counters 
+		Bytes Read=59928446
+	File Output Format Counters 
+		Bytes Written=59935939
+8,0.019323796,0.077888900,86.254
+2026-12-13 06:02:50,829 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 06:02:50,896 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0026
+2026-12-13 06:02:51,022 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:02:51,082 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 06:02:51,122 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:02:51,166 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:02:51,183 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 06:02:51,229 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:02:51,256 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0026
+2026-12-13 06:02:51,256 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 06:02:51,525 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0026
+2026-12-13 06:02:51,535 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0026/
+2026-12-13 06:02:51,536 INFO mapreduce.Job: Running job: job_1797140557784_0026
+2026-12-13 06:03:06,739 INFO mapreduce.Job: Job job_1797140557784_0026 running in uber mode : false
+2026-12-13 06:03:06,740 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 06:03:24,909 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-13 06:03:30,967 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-13 06:03:37,033 INFO mapreduce.Job:  map 67% reduce 0%
+2026-12-13 06:03:43,108 INFO mapreduce.Job:  map 74% reduce 0%
+2026-12-13 06:03:49,158 INFO mapreduce.Job:  map 97% reduce 0%
+2026-12-13 06:03:50,167 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 06:04:08,318 INFO mapreduce.Job:  map 100% reduce 92%
+2026-12-13 06:04:11,344 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 06:04:11,357 INFO mapreduce.Job: Job job_1797140557784_0026 completed successfully
+2026-12-13 06:04:11,423 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=455981746
+		FILE: Number of bytes written=684429755
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=59936072
+		HDFS: Number of bytes written=59941570
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=39502
+		Total time spent by all reduces in occupied slots (ms)=18848
+		Total time spent by all map tasks (ms)=39502
+		Total time spent by all reduce tasks (ms)=18848
+		Total vcore-milliseconds taken by all map tasks=39502
+		Total vcore-milliseconds taken by all reduce tasks=18848
+		Total megabyte-milliseconds taken by all map tasks=40450048
+		Total megabyte-milliseconds taken by all reduce tasks=19300352
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=5980752
+		Map output bytes=215949912
+		Map output materialized bytes=227990864
+		Input split bytes=133
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=227990864
+		Reduce input records=5980752
+		Reduce output records=875713
+		Spilled Records=17942256
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=466
+		CPU time spent (ms)=63960
+		Physical memory (bytes) snapshot=883462144
+		Virtual memory (bytes) snapshot=5344133120
+		Total committed heap usage (bytes)=767557632
+		Peak Map Physical memory (bytes)=484974592
+		Peak Map Virtual memory (bytes)=2669772800
+		Peak Reduce Physical memory (bytes)=398487552
+		Peak Reduce Virtual memory (bytes)=2674360320
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=77552525
+		L1_DELTA_SCALED=14549446
+	File Input Format Counters 
+		Bytes Read=59935939
+	File Output Format Counters 
+		Bytes Written=59941570
+9,0.014549446,0.077552525,80.656
+2026-12-13 06:04:11,468 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 06:04:11,528 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0027
+2026-12-13 06:04:11,633 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:04:11,675 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 06:04:11,713 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:04:11,757 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:04:12,194 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 06:04:12,235 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:04:12,254 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0027
+2026-12-13 06:04:12,254 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 06:04:12,490 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0027
+2026-12-13 06:04:12,497 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0027/
+2026-12-13 06:04:12,497 INFO mapreduce.Job: Running job: job_1797140557784_0027
+2026-12-13 06:04:28,736 INFO mapreduce.Job: Job job_1797140557784_0027 running in uber mode : false
+2026-12-13 06:04:28,737 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 06:04:48,977 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-13 06:04:55,030 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-13 06:05:01,090 INFO mapreduce.Job:  map 67% reduce 0%
+2026-12-13 06:05:06,141 INFO mapreduce.Job:  map 83% reduce 0%
+2026-12-13 06:05:12,196 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 06:05:31,358 INFO mapreduce.Job:  map 100% reduce 92%
+2026-12-13 06:05:34,385 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 06:05:34,398 INFO mapreduce.Job: Job job_1797140557784_0027 completed successfully
+2026-12-13 06:05:34,484 INFO mapreduce.Job: Counters: 56
+	File System Counters
+		FILE: Number of bytes read=456564528
+		FILE: Number of bytes written=685303936
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=59941703
+		HDFS: Number of bytes written=59935538
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=39766
+		Total time spent by all reduces in occupied slots (ms)=19211
+		Total time spent by all map tasks (ms)=39766
+		Total time spent by all reduce tasks (ms)=19211
+		Total vcore-milliseconds taken by all map tasks=39766
+		Total vcore-milliseconds taken by all reduce tasks=19211
+		Total megabyte-milliseconds taken by all map tasks=40720384
+		Total megabyte-milliseconds taken by all reduce tasks=19672064
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=5980752
+		Map output bytes=216241297
+		Map output materialized bytes=228282255
+		Input split bytes=133
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=875713
+		Reduce shuffle bytes=228282255
+		Reduce input records=5980752
+		Reduce output records=875713
+		Spilled Records=17942256
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=545
+		CPU time spent (ms)=62680
+		Physical memory (bytes) snapshot=879820800
+		Virtual memory (bytes) snapshot=5343141888
+		Total committed heap usage (bytes)=765984768
+		Peak Map Physical memory (bytes)=483094528
+		Peak Map Virtual memory (bytes)=2668584960
+		Peak Reduce Physical memory (bytes)=396734464
+		Peak Reduce Virtual memory (bytes)=2674556928
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.bda.p8.PageRankDriver$PageRankCounters
+		DANGLING_MASS_SCALED=77348378
+		L1_DELTA_SCALED=11258618
+	File Input Format Counters 
+		Bytes Read=59941570
+	File Output Format Counters 
+		Bytes Written=59935538
+10,0.011258618,0.077348378,83.065
+2026-12-13 06:05:34,551 INFO client.RMProxy: Connecting to ResourceManager at resourcemanager/172.20.0.5:8032
+2026-12-13 06:05:34,585 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797140557784_0028
+2026-12-13 06:05:34,779 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:05:34,819 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-13 06:05:34,854 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:05:34,897 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:05:34,914 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-13 06:05:34,955 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+2026-12-13 06:05:34,984 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797140557784_0028
+2026-12-13 06:05:34,984 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-13 06:05:35,228 INFO impl.YarnClientImpl: Submitted application application_1797140557784_0028
+2026-12-13 06:05:35,235 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797140557784_0028/
+2026-12-13 06:05:35,235 INFO mapreduce.Job: Running job: job_1797140557784_0028
+2026-12-13 06:05:51,478 INFO mapreduce.Job: Job job_1797140557784_0028 running in uber mode : false
+2026-12-13 06:05:51,479 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-13 06:06:05,801 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-13 06:06:15,916 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-13 06:06:16,944 INFO mapreduce.Job: Job job_1797140557784_0028 completed successfully
+2026-12-13 06:06:17,022 INFO mapreduce.Job: Counters: 54
+	File System Counters
+		FILE: Number of bytes read=14781658
+		FILE: Number of bytes written=30020395
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=59935672
+		HDFS: Number of bytes written=24639473
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=9951
+		Total time spent by all reduces in occupied slots (ms)=7860
+		Total time spent by all map tasks (ms)=9951
+		Total time spent by all reduce tasks (ms)=7860
+		Total vcore-milliseconds taken by all map tasks=9951
+		Total vcore-milliseconds taken by all reduce tasks=7860
+		Total megabyte-milliseconds taken by all map tasks=10189824
+		Total megabyte-milliseconds taken by all reduce tasks=8048640
+	Map-Reduce Framework
+		Map input records=875713
+		Map output records=875713
+		Map output bytes=13030226
+		Map output materialized bytes=14781658
+		Input split bytes=134
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=402424
+		Reduce shuffle bytes=14781658
+		Reduce input records=875713
+		Reduce output records=875713
+		Spilled Records=1751426
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=271
+		CPU time spent (ms)=15710
+		Physical memory (bytes) snapshot=768851968
+		Virtual memory (bytes) snapshot=5339701248
+		Total committed heap usage (bytes)=719847424
+		Peak Map Physical memory (bytes)=483336192
+		Peak Map Virtual memory (bytes)=2665783296
+		Peak Reduce Physical memory (bytes)=285515776
+		Peak Reduce Virtual memory (bytes)=2673917952
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=59935538
+	File Output Format Counters 
+		Bytes Written=24639473
