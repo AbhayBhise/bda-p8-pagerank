@@ -125,3 +125,13 @@ docker exec bda-client sed -i 's@<name>dfs.client.use.datanode.hostname</name><v
 Both Pig MapReduce runs reported success. An independent check matched all 123 sample and 706 full degree bins, both top-20 lists, the dangling counts, and the `LOG10` outputs to the source edges. The three CSVs matched the full Pig results and the interface headers. HDFS `fsck` confirmed two live replicas for the sample block and no missing or corrupt blocks in `/bda/p8/raw`.
 
 The existing Java PageRank driver ran ten iterations in Hadoop local mode inside `bda-client` to supply the upstream ranks. The full output contained 875,713 positive scores with a total of 0.999998720. All 20 nodes in the in-degree CSV matched those scores.
+
+---
+
+## DEC-008: Bake YARN ResourceManager Hostname, Shuffle Service & IP-Mode DataNode Config into `hadoop.env`
+- **Date:** 2026-12-13
+- **Owner:** Member 1 (Tech Lead)
+- **Decision Made:** Added `YARN_CONF_yarn_resourcemanager_hostname=resourcemanager`, `YARN_CONF_yarn_nodemanager_aux___services=mapreduce_shuffle`, and `HDFS_CONF_dfs_client_use_datanode_hostname=false` directly into `infrastructure/hadoop.env`.
+- **Reason / Rationale:** Without `yarn.resourcemanager.hostname=resourcemanager`, `bda-client` defaulted to `0.0.0.0:8032` (`UnsetHostnameOrPort`) when submitting YARN jobs, and without `mapreduce_shuffle`, NodeManager could not serve map outputs. Baking these into `hadoop.env` makes every fresh `docker compose up` work out-of-the-box without manual `sed` or `docker run` overrides.
+- **Affected Areas / Files:** `infrastructure/hadoop.env`, `scripts/run_member1_mr.sh`.
+- **Verification Status:** Verified via container recreation (`docker compose up -d`).
