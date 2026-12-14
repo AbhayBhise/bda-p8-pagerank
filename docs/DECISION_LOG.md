@@ -147,3 +147,16 @@ The existing Java PageRank driver ran ten iterations in Hadoop local mode inside
 - **Reason / Rationale:** Ensures all exam rubric requirements (ORC vs Text size comparison, multi-partition table, exported CSV/JSON summaries, and Hadoop counters in scale benchmarks) are produced automatically with zero manual post-processing.
 - **Affected Areas / Files:** `hive/p8_analytics.hql`, `hive/export_hive_outputs.sh`, `validation/test_networkx_pagerank.py`, `benchmarks/scale_test.sh`, `docs/DECISION_LOG.md`.
 - **Verification Status:** Executed on Docker cluster (`bda-client` + `hive-server`); all Hive queries, NetworkX 10K validation (`Spearman rho = 0.99989`), and scale benchmarks verified with zero errors.
+
+---
+
+## DEC-010: Member 4 Visualization, SlatePulse Dashboard & Data-Driven Report Architecture
+- **Date:** 2026-12-13
+- **Owner:** Member 4 (Visualization, Frontend & Technical Reporting)
+- **Decision Made:**
+  1. **5-Chart 300-DPI Matplotlib Suite (`viz/generate_charts.py`):** Expanded the chart pipeline to all 5 required figures (`01_degree_distribution_loglog.png`, `02_pagerank_convergence.png`, `03_top20_pagerank.png` dual-panel PR vs In-Degree, `04_scale_benchmark.png`, and `05_networkx_validation.png` scatter + Top-20 rank curve) with graceful skip handling when upstream summary files are pending.
+  2. **Schema Compatibility Across Modules:** Handled both `INTERFACE_CONTRACTS.md` (`sample`/`full`, `nodes`) and actual producer outputs from `benchmarks/scale_test.sh` (`sample_10k`/`full_web_google`) and `validation/networkx_pagerank.py` (`top20_comparison`) without modifying Member 1/3 files.
+  3. **SlatePulse Interactive Dashboard (`dashboard/index.html`):** Applied the `DEC-006` SlatePulse dark-slate (`#0F172A`, `#06B6D4`, Inter + JetBrains Mono `tabular-nums`) layout, adding the Total Edges KPI card, interactive Log-Log Degree Distribution Chart.js plot (In-Degree/Out-Degree/Both toggle), Convergence & Scale & NetworkX charts, tabbed Top-20 comparison explorer (`top20_pagerank.csv` vs `top20_indegree.csv`, `top20_outdegree.csv`, NetworkX Top-20), node ID filter, and an offline `output/summary/` directory picker (`webkitdirectory`) for `file://` usage.
+  4. **Data-Driven Report & PDF Pipeline (`report/build_report.py`):** Built a deterministic generator reading verified outputs from `output/summary/`, `hdfs/evidence/`, `mapreduce/evidence/mr_counters_and_logs.txt`, `hive/evidence/hive_outputs.txt`, and `docs/DECISION_LOG.md` to update `report/REPORT_TEMPLATE.md` and compile `report/BDA_P8_Report.html` + `report/BDA_P8_Report.pdf`.
+- **Affected Areas / Files:** `viz/generate_charts.py`, `viz/test_generate_charts.py`, `viz/charts/*.png`, `dashboard/index.html`, `report/build_report.py`, `report/REPORT_TEMPLATE.md`, `report/BDA_P8_Report.html`, `report/BDA_P8_Report.pdf`.
+- **Verification Status:** Verified all 5 charts, live HTTP dashboard preview, and final PDF generation against merged `origin/main` outputs.

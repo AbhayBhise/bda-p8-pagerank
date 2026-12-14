@@ -3,176 +3,724 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BDA P8 — SNAP web-Google PageRank Analytics</title>
+  <title>SlatePulse — BDA P8 web-Google PageRank Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { background-color: #0F172A; color: #F1F5F9; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card-surface { background: rgba(30, 41, 59, 0.72); border: 1px solid rgba(51, 65, 85, 0.8); }
+    .tab-active { background: rgba(6, 182, 212, 0.16); color: #22D3EE; border-color: rgba(6, 182, 212, 0.5); }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-xl font-bold tracking-tight text-white">BDA P8: Web Page Ranking (PageRank)</h1>
-        <p class="text-xs text-slate-400">Hadoop 3.2.1 Java MapReduce &bull; Apache Pig 0.17 &bull; Apache Hive 2.3.2 &bull; NetworkX Validation</p>
-      </div>
+<body class="min-h-screen font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-20 border-b border-slate-800/90 bg-[#0F172A]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <span id="data-status" class="px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
-          Loading output/summary/...
+        <div class="h-9 w-9 rounded-lg bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-400 font-mono font-bold text-sm">
+          P8
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">SNAP web-Google PageRank Analytics</h1>
+            <span class="hidden sm:inline-flex px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-cyan-300 border border-slate-700">SlatePulse UI</span>
+          </div>
+          <p class="text-xs text-slate-400">Hadoop 3.2.1 MapReduce &bull; Apache Pig 0.17 &bull; Apache Hive 2.3.2 &bull; NetworkX 10K Validation</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <label class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          Load Local <span class="font-mono text-cyan-300">output/summary/</span>
+          <input id="folder-picker" type="file" webkitdirectory multiple class="hidden" />
+        </label>
+        <span id="data-status" class="px-3 py-1.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          Loading summary artifacts...
         </span>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-6 py-8 space-y-8">
-    <!-- KPI Row -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
-        <p class="text-xs uppercase tracking-wider text-slate-400">Total Nodes (web-Google)</p>
-        <p id="kpi-nodes" class="mt-2 text-2xl font-bold text-white">--</p>
-        <p class="mt-1 text-xs text-slate-500">From Hive / MapReduce Counters</p>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+    <!-- Data Readiness Strip -->
+    <section id="readiness-strip" class="card-surface rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-2" id="artifact-pills"></div>
+      <span id="readiness-hint" class="text-slate-400"></span>
+    </section>
+
+    <!-- KPI Row (5 Cards) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="card-surface rounded-xl p-5">
+        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Nodes</p>
+        <p id="kpi-nodes" class="mt-2 text-2xl font-bold font-mono tabular-nums text-white">--</p>
+        <p id="kpi-nodes-src" class="mt-1.5 text-[11px] text-slate-400">Awaiting summary CSV/JSON</p>
       </div>
-      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
-        <p class="text-xs uppercase tracking-wider text-slate-400">Dangling Nodes (Out=0)</p>
-        <p id="kpi-dangling" class="mt-2 text-2xl font-bold text-sky-400">--</p>
-        <p id="kpi-dangling-pct" class="mt-1 text-xs text-slate-500">--% of graph</p>
+
+      <div class="card-surface rounded-xl p-5">
+        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Directed Edges</p>
+        <p id="kpi-edges" class="mt-2 text-2xl font-bold font-mono tabular-nums text-cyan-400">--</p>
+        <p id="kpi-edges-src" class="mt-1.5 text-[11px] text-slate-400">From degree_distribution.csv</p>
       </div>
-      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
-        <p class="text-xs uppercase tracking-wider text-slate-400">NetworkX Spearman &rho;</p>
-        <p id="kpi-spearman" class="mt-2 text-2xl font-bold text-emerald-400">--</p>
-        <p id="kpi-overlap" class="mt-1 text-xs text-slate-500">Top-20 overlap: --/20</p>
+
+      <div class="card-surface rounded-xl p-5">
+        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Dangling Nodes (Out=0)</p>
+        <p id="kpi-dangling" class="mt-2 text-2xl font-bold font-mono tabular-nums text-amber-300">--</p>
+        <p id="kpi-dangling-pct" class="mt-1.5 text-[11px] text-slate-400">--% of graph</p>
       </div>
-      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
-        <p class="text-xs uppercase tracking-wider text-slate-400">Scale Test (10K vs Full)</p>
-        <p id="kpi-scale" class="mt-2 text-2xl font-bold text-violet-400">--</p>
-        <p class="mt-1 text-xs text-slate-500">Total pipeline seconds</p>
+
+      <div class="card-surface rounded-xl p-5">
+        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">NetworkX Spearman &rho;</p>
+        <p id="kpi-spearman" class="mt-2 text-2xl font-bold font-mono tabular-nums text-emerald-400">--</p>
+        <p id="kpi-overlap" class="mt-1.5 text-[11px] text-slate-400">10K validation pending</p>
+      </div>
+
+      <div class="card-surface rounded-xl p-5">
+        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Scale Test (10K / Full)</p>
+        <p id="kpi-scale" class="mt-2 text-2xl font-bold font-mono tabular-nums text-violet-400">--</p>
+        <p id="kpi-scale-src" class="mt-1.5 text-[11px] text-slate-400">Total pipeline seconds</p>
       </div>
     </section>
 
-    <!-- Charts Row -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
-        <h2 class="text-sm font-semibold text-slate-200 mb-4">PageRank Convergence (L1 Delta per Iteration)</h2>
-        <canvas id="convergenceChart" height="180"></canvas>
+    <!-- Primary Chart: Interactive Log-Log Degree Distribution -->
+    <section class="card-surface rounded-xl p-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-sm font-semibold text-white">Degree Distribution (Log-Log Scale) — Q3</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Heavy-tailed power-law structure from Apache Pig (<span class="font-mono text-slate-300">degree_distribution.csv</span>)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg bg-slate-900/90 p-1 border border-slate-700/80 text-xs">
+            <button data-deg-mode="both" class="deg-btn px-2.5 py-1 rounded-md border border-transparent tab-active">Both</button>
+            <button data-deg-mode="in" class="deg-btn px-2.5 py-1 rounded-md border border-transparent text-slate-400 hover:text-slate-200">In-Degree</button>
+            <button data-deg-mode="out" class="deg-btn px-2.5 py-1 rounded-md border border-transparent text-slate-400 hover:text-slate-200">Out-Degree</button>
+          </div>
+        </div>
       </div>
-      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
-        <h2 class="text-sm font-semibold text-slate-200 mb-4">Scale Test: 10K Sample vs Full Dataset (sec)</h2>
-        <canvas id="scaleChart" height="180"></canvas>
+
+      <div id="deg-stats-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4 text-xs">
+        <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-3 py-2">
+          <span class="text-slate-400">Max In-Degree:</span>
+          <span id="stat-max-in" class="ml-1 font-mono font-semibold text-cyan-300 tabular-nums">--</span>
+        </div>
+        <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-3 py-2">
+          <span class="text-slate-400">Max Out-Degree:</span>
+          <span id="stat-max-out" class="ml-1 font-mono font-semibold text-orange-300 tabular-nums">--</span>
+        </div>
+        <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-3 py-2">
+          <span class="text-slate-400">In-Degree = 0:</span>
+          <span id="stat-zero-in" class="ml-1 font-mono font-semibold text-slate-200 tabular-nums">--</span>
+        </div>
+        <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-3 py-2">
+          <span class="text-slate-400">Degree Bins:</span>
+          <span id="stat-bins" class="ml-1 font-mono font-semibold text-slate-200 tabular-nums">--</span>
+        </div>
+      </div>
+
+      <div class="relative h-72 sm:h-80">
+        <canvas id="degreeChart"></canvas>
+        <div id="degreeEmpty" class="hidden absolute inset-0 flex items-center justify-center rounded-lg bg-slate-900/60 border border-dashed border-slate-700 text-xs text-slate-400">
+          Awaiting output/summary/degree_distribution.csv
+        </div>
       </div>
     </section>
 
-    <!-- Top-20 Table -->
-    <section class="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
-        <h2 class="text-sm font-semibold text-slate-200">Top 20 Pages by PageRank Score</h2>
-        <span class="text-xs text-slate-400">Source: output/summary/top20_pagerank.csv</span>
+    <!-- Secondary Charts Row: Convergence + Scale Benchmark + NetworkX Validation -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Convergence -->
+      <div class="card-surface rounded-xl p-5 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-semibold text-white">PageRank Convergence — Q4</h2>
+            <p class="text-[11px] text-slate-400">L1 rank delta across iterations (<span class="font-mono">d = 0.85</span>)</p>
+          </div>
+          <button id="conv-toggle" class="px-2 py-1 rounded text-[11px] font-mono bg-slate-900 border border-slate-700 text-slate-300 hover:text-cyan-300">
+            L1 Delta
+          </button>
+        </div>
+        <div class="relative h-56 flex-1">
+          <canvas id="convergenceChart"></canvas>
+          <div id="convEmpty" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 rounded-lg bg-slate-900/55 border border-dashed border-slate-700 text-xs text-slate-400">
+            <span class="font-medium text-slate-300">Awaiting Convergence Data</span>
+            <span class="mt-1 font-mono text-[11px] text-slate-500">output/summary/convergence.csv</span>
+          </div>
+        </div>
       </div>
+
+      <!-- Scale Test -->
+      <div class="card-surface rounded-xl p-5 flex flex-col">
+        <div class="mb-3">
+          <h2 class="text-sm font-semibold text-white">Scale Test: 10K vs Full Dataset</h2>
+          <p class="text-[11px] text-slate-400">Degree Count + 10-Iter PageRank runtime (seconds)</p>
+        </div>
+        <div class="relative h-56 flex-1">
+          <canvas id="scaleChart"></canvas>
+          <div id="scaleEmpty" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 rounded-lg bg-slate-900/55 border border-dashed border-slate-700 text-xs text-slate-400">
+            <span class="font-medium text-slate-300">Awaiting Scale Benchmark</span>
+            <span class="mt-1 font-mono text-[11px] text-slate-500">output/summary/scale_benchmark.json</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NetworkX 10K Validation -->
+      <div class="card-surface rounded-xl p-5 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-semibold text-white">10K Validation vs NetworkX — Q5</h2>
+            <p class="text-[11px] text-slate-400">MapReduce vs <span class="font-mono">nx.pagerank</span> score parity</p>
+          </div>
+          <span id="nx-l1-badge" class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-900 border border-slate-700 text-slate-400">L1: --</span>
+        </div>
+        <div class="relative h-56 flex-1">
+          <canvas id="nxChart"></canvas>
+          <div id="nxEmpty" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 rounded-lg bg-slate-900/55 border border-dashed border-slate-700 text-xs text-slate-400">
+            <span class="font-medium text-slate-300">Awaiting NetworkX Validation</span>
+            <span class="mt-1 font-mono text-[11px] text-slate-500">output/summary/networkx_validation.json</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top-20 Comparison & Ranking Explorer -->
+    <section class="card-surface rounded-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-tab="compare" class="table-tab px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 tab-active">
+            Top-20 PageRank vs In-Degree (Q1)
+          </button>
+          <button data-tab="indegree" class="table-tab px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 text-slate-300 hover:text-white">
+            Top-20 In-Degree
+          </button>
+          <button data-tab="outdegree" class="table-tab px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 text-slate-300 hover:text-white">
+            Top-20 Out-Degree
+          </button>
+          <button data-tab="nx" class="table-tab px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 text-slate-300 hover:text-white">
+            10K MR vs NetworkX Top-20
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <input id="node-filter" type="text" placeholder="Filter Node ID..."
+                 class="px-3 py-1.5 rounded-lg text-xs bg-slate-900 border border-slate-700 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-mono w-40" />
+          <span id="table-source-badge" class="text-[11px] font-mono text-slate-400">--</span>
+        </div>
+      </div>
+
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-          <thead class="bg-slate-800/60 text-slate-300 text-xs uppercase">
-            <tr>
-              <th class="px-5 py-3">Rank</th>
-              <th class="px-5 py-3">Node ID</th>
-              <th class="px-5 py-3">PageRank</th>
-              <th class="px-5 py-3">In-Degree</th>
-              <th class="px-5 py-3">Out-Degree</th>
-            </tr>
-          </thead>
-          <tbody id="top20-body" class="divide-y divide-slate-800 text-slate-300">
-            <tr><td colspan="5" class="px-5 py-6 text-center text-slate-500">Run pipeline to populate output/summary/top20_pagerank.csv</td></tr>
-          </tbody>
+          <thead id="table-head" class="bg-slate-900/75 text-slate-300 text-xs uppercase font-semibold"></thead>
+          <tbody id="table-body" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
         </table>
       </div>
     </section>
   </main>
 
   <script>
+    const state = {
+      dangling: null,
+      nxVal: null,
+      scale: null,
+      conv: null,
+      top20Pr: null,
+      top20In: null,
+      top20Out: null,
+      degDist: null,
+      degMode: 'both',
+      convMetric: 'l1_delta',
+      activeTab: 'compare',
+      filterText: '',
+      charts: {},
+    };
+
+    function parseCsvText(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return null;
+      const headers = lines[0].split(',').map(h => h.trim());
+      return lines.slice(1).map(line => {
+        const cols = line.split(',');
+        const row = {};
+        headers.forEach((h, i) => { row[h] = (cols[i] ?? '').trim(); });
+        return row;
+      });
+    }
+
     async function tryFetchJson(path) {
       try {
-        const res = await fetch(path);
+        const res = await fetch(path, { cache: 'no-store' });
         if (!res.ok) return null;
         return await res.json();
-      } catch { return null; }
+      } catch {
+        return null;
+      }
     }
 
     async function tryFetchCsv(path) {
       try {
-        const res = await fetch(path);
+        const res = await fetch(path, { cache: 'no-store' });
         if (!res.ok) return null;
-        const text = await res.text();
-        const lines = text.trim().split(/\r?\n/);
-        if (lines.length < 2) return null;
-        const headers = lines[0].split(',').map(h => h.trim());
-        return lines.slice(1).map(line => {
-          const cols = line.split(',');
-          const obj = {};
-          headers.forEach((h, i) => obj[h] = cols[i]?.trim());
-          return obj;
+        return parseCsvText(await res.text());
+      } catch {
+        return null;
+      }
+    }
+
+    function destroyChart(key) {
+      if (state.charts[key]) {
+        state.charts[key].destroy();
+        delete state.charts[key];
+      }
+    }
+
+    function renderReadiness() {
+      const artifacts = [
+        ['degree_distribution.csv', Boolean(state.degDist)],
+        ['top20_indegree.csv', Boolean(state.top20In)],
+        ['top20_outdegree.csv', Boolean(state.top20Out)],
+        ['top20_pagerank.csv', Boolean(state.top20Pr)],
+        ['convergence.csv', Boolean(state.conv)],
+        ['dangling_summary.json', Boolean(state.dangling)],
+        ['networkx_validation.json', Boolean(state.nxVal)],
+        ['scale_benchmark.json', Boolean(state.scale)],
+      ];
+      const loaded = artifacts.filter(([, ok]) => ok).length;
+      const pills = document.getElementById('artifact-pills');
+      pills.innerHTML = artifacts.map(([name, ok]) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[11px] border ${
+          ok ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+             : 'bg-slate-900 text-slate-400 border-slate-700'
+        }">
+          <span class="h-1.5 w-1.5 rounded-full ${ok ? 'bg-emerald-400' : 'bg-slate-600'}"></span>
+          ${name}
+        </span>
+      `).join('');
+
+      const badge = document.getElementById('data-status');
+      const hint = document.getElementById('readiness-hint');
+      if (loaded === artifacts.length) {
+        badge.textContent = 'All 8 Summary Artifacts Loaded';
+        badge.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        hint.textContent = 'Live pipeline metrics complete.';
+      } else if (loaded > 0) {
+        badge.textContent = `${loaded}/${artifacts.length} Summary Artifacts Loaded`;
+        badge.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+        hint.textContent = window.location.protocol === 'file:'
+          ? 'Tip: use "Load Local output/summary/" or serve repo over HTTP.'
+          : 'Pending files will auto-populate once generated in output/summary/.';
+      } else {
+        badge.textContent = 'Awaiting output/summary/ Files';
+        badge.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        hint.textContent = 'Click "Load Local output/summary/" if viewing via file://, or run via HTTP server.';
+      }
+    }
+
+    function renderKpis() {
+      let pigNodes = null, pigEdges = null, pigOut0 = null, pigIn0 = null, maxIn = 0, maxOut = 0;
+      if (state.degDist && state.degDist.length > 0) {
+        pigNodes = 0; pigEdges = 0; pigOut0 = 0; pigIn0 = 0;
+        for (const r of state.degDist) {
+          const deg = Number(r.degree);
+          const ic = Number(r.in_count || 0);
+          const oc = Number(r.out_count || 0);
+          pigNodes += ic;
+          pigEdges += deg * oc;
+          if (deg === 0) { pigIn0 = ic; pigOut0 = oc; }
+          if (ic > 0) maxIn = Math.max(maxIn, deg);
+          if (oc > 0) maxOut = Math.max(maxOut, deg);
+        }
+        document.getElementById('stat-max-in').textContent = maxIn.toLocaleString();
+        document.getElementById('stat-max-out').textContent = maxOut.toLocaleString();
+        document.getElementById('stat-zero-in').textContent = `${pigIn0.toLocaleString()} (${(100 * pigIn0 / pigNodes).toFixed(2)}%)`;
+        document.getElementById('stat-bins').textContent = state.degDist.length.toLocaleString();
+      }
+
+      if (state.dangling) {
+        document.getElementById('kpi-nodes').textContent = Number(state.dangling.total_nodes).toLocaleString();
+        document.getElementById('kpi-nodes-src').textContent = 'Source: Hive dangling_summary.json';
+        document.getElementById('kpi-dangling').textContent = Number(state.dangling.dangling_nodes).toLocaleString();
+        document.getElementById('kpi-dangling-pct').textContent = `${Number(state.dangling.dangling_pct).toFixed(4)}% of graph (Hive)`;
+      } else if (pigNodes !== null) {
+        document.getElementById('kpi-nodes').textContent = pigNodes.toLocaleString();
+        document.getElementById('kpi-nodes-src').textContent = 'Source: Pig degree_distribution.csv';
+        document.getElementById('kpi-dangling').textContent = pigOut0.toLocaleString();
+        document.getElementById('kpi-dangling-pct').textContent = `${(100 * pigOut0 / pigNodes).toFixed(4)}% of graph (Pig)`;
+      }
+
+      if (pigEdges !== null) {
+        document.getElementById('kpi-edges').textContent = pigEdges.toLocaleString();
+        document.getElementById('kpi-edges-src').textContent = 'Source: Pig degree_distribution.csv';
+      }
+
+      if (state.nxVal) {
+        document.getElementById('kpi-spearman').textContent = Number(state.nxVal.spearman_rho).toFixed(4);
+        document.getElementById('kpi-overlap').textContent = `Top-20 overlap: ${state.nxVal.top20_overlap}/20 | r=${Number(state.nxVal.pearson_r).toFixed(4)}`;
+        document.getElementById('nx-l1-badge').textContent = `L1: ${Number(state.nxVal.l1_error).toExponential(2)}`;
+      }
+
+      if (state.scale) {
+        const s = state.scale.sample_10k || state.scale.sample;
+        const f = state.scale.full_web_google || state.scale.full;
+        if (s && f) {
+          const sTot = Number(s.total_sec ?? (Number(s.degree_job_sec) + Number(s.pagerank_10iter_sec)));
+          const fTot = Number(f.total_sec ?? (Number(f.degree_job_sec) + Number(f.pagerank_10iter_sec)));
+          document.getElementById('kpi-scale').textContent = `${sTot}s / ${fTot}s`;
+          document.getElementById('kpi-scale-src').textContent = `Scale factor: ${(fTot / Math.max(sTot, 1)).toFixed(2)}x`;
+        }
+      }
+    }
+
+    function renderDegreeChart() {
+      const empty = document.getElementById('degreeEmpty');
+      destroyChart('degree');
+      if (!state.degDist || state.degDist.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      const pos = state.degDist.filter(r => Number(r.degree) > 0);
+      const inPts = pos.filter(r => Number(r.in_count) > 0).map(r => ({ x: Number(r.degree), y: Number(r.in_count) }));
+      const outPts = pos.filter(r => Number(r.out_count) > 0).map(r => ({ x: Number(r.degree), y: Number(r.out_count) }));
+
+      const datasets = [];
+      if (state.degMode === 'both' || state.degMode === 'in') {
+        datasets.push({
+          label: 'In-Degree P(k)',
+          data: inPts,
+          backgroundColor: 'rgba(6, 182, 212, 0.78)',
+          pointRadius: 3,
+          pointHoverRadius: 5,
         });
-      } catch { return null; }
+      }
+      if (state.degMode === 'both' || state.degMode === 'out') {
+        datasets.push({
+          label: 'Out-Degree P(k)',
+          data: outPts,
+          backgroundColor: 'rgba(251, 146, 60, 0.78)',
+          pointStyle: 'triangle',
+          pointRadius: 3.5,
+          pointHoverRadius: 5.5,
+        });
+      }
+
+      state.charts.degree = new Chart(document.getElementById('degreeChart'), {
+        type: 'scatter',
+        data: { datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#CBD5E1', font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: degree=${ctx.parsed.x.toLocaleString()}, pages=${ctx.parsed.y.toLocaleString()}`,
+              },
+            },
+          },
+          scales: {
+            x: {
+              type: 'logarithmic',
+              title: { display: true, text: 'Degree k (log scale)', color: '#94A3B8', font: { size: 11 } },
+              ticks: { color: '#94A3B8' },
+              grid: { color: 'rgba(51, 65, 85, 0.45)' },
+            },
+            y: {
+              type: 'logarithmic',
+              title: { display: true, text: 'Number of Pages (log scale)', color: '#94A3B8', font: { size: 11 } },
+              ticks: { color: '#94A3B8' },
+              grid: { color: 'rgba(51, 65, 85, 0.45)' },
+            },
+          },
+        },
+      });
+    }
+
+    function renderConvergenceChart() {
+      const empty = document.getElementById('convEmpty');
+      destroyChart('conv');
+      if (!state.conv || state.conv.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      const isL1 = state.convMetric === 'l1_delta';
+      state.charts.conv = new Chart(document.getElementById('convergenceChart'), {
+        type: 'line',
+        data: {
+          labels: state.conv.map(r => `Iter ${r.iteration}`),
+          datasets: [{
+            label: isL1 ? 'L1 Rank Delta' : 'Dangling Mass',
+            data: state.conv.map(r => Number(isL1 ? r.l1_delta : r.dangling_mass)),
+            borderColor: isL1 ? '#34D399' : '#FB923C',
+            backgroundColor: isL1 ? 'rgba(52, 211, 153, 0.15)' : 'rgba(251, 146, 60, 0.15)',
+            fill: true,
+            tension: 0.25,
+            pointRadius: 4,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#CBD5E1', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#94A3B8' }, grid: { color: 'rgba(51, 65, 85, 0.4)' } },
+            y: {
+              type: isL1 ? 'logarithmic' : 'linear',
+              ticks: { color: '#94A3B8' },
+              grid: { color: 'rgba(51, 65, 85, 0.4)' },
+            },
+          },
+        },
+      });
+    }
+
+    function renderScaleChart() {
+      const empty = document.getElementById('scaleEmpty');
+      destroyChart('scale');
+      if (!state.scale) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      const s = state.scale.sample_10k || state.scale.sample;
+      const f = state.scale.full_web_google || state.scale.full;
+      if (!s || !f) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      const sTot = Number(s.total_sec ?? (Number(s.degree_job_sec) + Number(s.pagerank_10iter_sec)));
+      const fTot = Number(f.total_sec ?? (Number(f.degree_job_sec) + Number(f.pagerank_10iter_sec)));
+      state.charts.scale = new Chart(document.getElementById('scaleChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Degree Job', 'PageRank (10 Iter)', 'Total'],
+          datasets: [
+            { label: '10K Sample (s)', data: [Number(s.degree_job_sec), Number(s.pagerank_10iter_sec), sTot], backgroundColor: '#06B6D4' },
+            { label: 'Full 5.1M (s)', data: [Number(f.degree_job_sec), Number(f.pagerank_10iter_sec), fTot], backgroundColor: '#818CF8' },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#CBD5E1', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#94A3B8' }, grid: { color: 'rgba(51, 65, 85, 0.35)' } },
+            y: { ticks: { color: '#94A3B8' }, grid: { color: 'rgba(51, 65, 85, 0.35)' } },
+          },
+        },
+      });
+    }
+
+    function renderNxChart() {
+      const empty = document.getElementById('nxEmpty');
+      destroyChart('nx');
+      const items = state.nxVal?.nodes || state.nxVal?.top20_comparison;
+      if (!items || items.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      const pts = items.map(r => ({ x: Number(r.nx_score), y: Number(r.mr_score) }));
+      state.charts.nx = new Chart(document.getElementById('nxChart'), {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            label: 'MR vs NetworkX Score',
+            data: pts,
+            backgroundColor: '#22D3EE',
+            pointRadius: 4,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#CBD5E1', font: { size: 11 } } } },
+          scales: {
+            x: { title: { display: true, text: 'NetworkX', color: '#94A3B8', font: { size: 10 } }, ticks: { color: '#94A3B8' }, grid: { color: 'rgba(51,65,85,0.4)' } },
+            y: { title: { display: true, text: 'MapReduce', color: '#94A3B8', font: { size: 10 } }, ticks: { color: '#94A3B8' }, grid: { color: 'rgba(51,65,85,0.4)' } },
+          },
+        },
+      });
+    }
+
+    function renderTable() {
+      const thead = document.getElementById('table-head');
+      const tbody = document.getElementById('table-body');
+      const badge = document.getElementById('table-source-badge');
+      const q = state.filterText.trim().toLowerCase();
+
+      if (state.activeTab === 'compare') {
+        if (state.top20Pr && state.top20Pr.length > 0) {
+          badge.textContent = 'top20_pagerank.csv + top20_indegree.csv';
+          const inSet = new Set((state.top20In || []).map(r => r.node_id));
+          const rows = state.top20Pr.slice(0, 20).filter(r => !q || String(r.node_id).includes(q));
+          thead.innerHTML = '<tr><th class="px-5 py-3">PR Rank</th><th class="px-5 py-3">Node ID</th><th class="px-5 py-3">PageRank</th><th class="px-5 py-3">In-Degree</th><th class="px-5 py-3">Out-Degree</th><th class="px-5 py-3">Top-20 In-Deg?</th></tr>';
+          tbody.innerHTML = rows.map((r, idx) => {
+            const alsoIn = inSet.has(r.node_id);
+            return `<tr class="hover:bg-slate-800/45 tabular-nums">
+              <td class="px-5 py-2.5 font-mono text-xs text-slate-400">#${idx + 1}</td>
+              <td class="px-5 py-2.5 font-mono text-cyan-300">${r.node_id}</td>
+              <td class="px-5 py-2.5 font-mono">${Number(r.pagerank).toExponential(4)}</td>
+              <td class="px-5 py-2.5 font-mono">${Number(r.in_degree).toLocaleString()}</td>
+              <td class="px-5 py-2.5 font-mono">${Number(r.out_degree).toLocaleString()}</td>
+              <td class="px-5 py-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-medium ${alsoIn ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">${alsoIn ? 'Yes (Both)' : 'PR Only'}</span></td>
+            </tr>`;
+          }).join('');
+        } else if (state.top20In && state.top20In.length > 0) {
+          badge.textContent = 'top20_indegree.csv (top20_pagerank.csv pending)';
+          const rows = state.top20In.slice(0, 20).filter(r => !q || String(r.node_id).includes(q));
+          thead.innerHTML = '<tr><th class="px-5 py-3">In-Deg Rank</th><th class="px-5 py-3">Node ID</th><th class="px-5 py-3">In-Degree</th><th class="px-5 py-3">Out-Degree</th><th class="px-5 py-3">PageRank (Local MR)</th></tr>';
+          tbody.innerHTML = rows.map((r, idx) => `
+            <tr class="hover:bg-slate-800/45 tabular-nums">
+              <td class="px-5 py-2.5 font-mono text-xs text-slate-400">#${idx + 1}</td>
+              <td class="px-5 py-2.5 font-mono text-cyan-300">${r.node_id}</td>
+              <td class="px-5 py-2.5 font-mono">${Number(r.in_degree).toLocaleString()}</td>
+              <td class="px-5 py-2.5 font-mono">${Number(r.out_degree).toLocaleString()}</td>
+              <td class="px-5 py-2.5 font-mono text-emerald-300">${r.pagerank ? Number(r.pagerank).toExponential(4) : '--'}</td>
+            </tr>`).join('');
+        } else {
+          badge.textContent = 'Awaiting top20_pagerank.csv';
+          thead.innerHTML = '';
+          tbody.innerHTML = '<tr><td class="px-5 py-8 text-center text-xs text-slate-400">Awaiting output/summary/top20_pagerank.csv</td></tr>';
+        }
+        return;
+      }
+
+      if (state.activeTab === 'indegree') {
+        badge.textContent = 'output/summary/top20_indegree.csv';
+        const rows = (state.top20In || []).slice(0, 20).filter(r => !q || String(r.node_id).includes(q));
+        thead.innerHTML = '<tr><th class="px-5 py-3">Rank</th><th class="px-5 py-3">Node ID</th><th class="px-5 py-3">In-Degree</th><th class="px-5 py-3">Out-Degree</th><th class="px-5 py-3">PageRank</th></tr>';
+        tbody.innerHTML = rows.length ? rows.map((r, idx) => `
+          <tr class="hover:bg-slate-800/45 tabular-nums">
+            <td class="px-5 py-2.5 font-mono text-xs text-slate-400">#${idx + 1}</td>
+            <td class="px-5 py-2.5 font-mono text-cyan-300">${r.node_id}</td>
+            <td class="px-5 py-2.5 font-mono">${Number(r.in_degree).toLocaleString()}</td>
+            <td class="px-5 py-2.5 font-mono">${Number(r.out_degree).toLocaleString()}</td>
+            <td class="px-5 py-2.5 font-mono">${r.pagerank ? Number(r.pagerank).toExponential(4) : '--'}</td>
+          </tr>`).join('') : '<tr><td colspan="5" class="px-5 py-8 text-center text-xs text-slate-400">No matching rows</td></tr>';
+        return;
+      }
+
+      if (state.activeTab === 'outdegree') {
+        badge.textContent = 'output/summary/top20_outdegree.csv';
+        const rows = (state.top20Out || []).slice(0, 20).filter(r => !q || String(r.node_id).includes(q));
+        thead.innerHTML = '<tr><th class="px-5 py-3">Rank</th><th class="px-5 py-3">Node ID</th><th class="px-5 py-3">Out-Degree</th></tr>';
+        tbody.innerHTML = rows.length ? rows.map((r, idx) => `
+          <tr class="hover:bg-slate-800/45 tabular-nums">
+            <td class="px-5 py-2.5 font-mono text-xs text-slate-400">#${idx + 1}</td>
+            <td class="px-5 py-2.5 font-mono text-orange-300">${r.node_id}</td>
+            <td class="px-5 py-2.5 font-mono">${Number(r.out_degree).toLocaleString()}</td>
+          </tr>`).join('') : '<tr><td colspan="3" class="px-5 py-8 text-center text-xs text-slate-400">No matching rows</td></tr>';
+        return;
+      }
+
+      if (state.activeTab === 'nx') {
+        badge.textContent = 'output/summary/networkx_validation.json';
+        const rows = (state.nxVal?.top20_comparison || []).filter(r => !q || String(r.mr_node).includes(q) || String(r.nx_node).includes(q));
+        thead.innerHTML = '<tr><th class="px-5 py-3">Rank</th><th class="px-5 py-3">MR Node</th><th class="px-5 py-3">MR Score</th><th class="px-5 py-3">NX Node</th><th class="px-5 py-3">NX Score</th><th class="px-5 py-3">Match</th></tr>';
+        tbody.innerHTML = rows.length ? rows.map(r => `
+          <tr class="hover:bg-slate-800/45 tabular-nums">
+            <td class="px-5 py-2.5 font-mono text-xs text-slate-400">#${r.rank}</td>
+            <td class="px-5 py-2.5 font-mono text-cyan-300">${r.mr_node}</td>
+            <td class="px-5 py-2.5 font-mono">${Number(r.mr_score).toExponential(4)}</td>
+            <td class="px-5 py-2.5 font-mono text-emerald-300">${r.nx_node}</td>
+            <td class="px-5 py-2.5 font-mono">${Number(r.nx_score).toExponential(4)}</td>
+            <td class="px-5 py-2.5 text-xs">${String(r.mr_node) === String(r.nx_node) ? '<span class="text-emerald-400">Exact</span>' : '<span class="text-amber-300">Shifted</span>'}</td>
+          </tr>`).join('') : '<tr><td colspan="6" class="px-5 py-8 text-center text-xs text-slate-400">Awaiting output/summary/networkx_validation.json</td></tr>';
+      }
+    }
+
+    function renderAll() {
+      renderReadiness();
+      renderKpis();
+      renderDegreeChart();
+      renderConvergenceChart();
+      renderScaleChart();
+      renderNxChart();
+      renderTable();
     }
 
     async function init() {
-      const [dangling, nxVal, scale, conv, top20] = await Promise.all([
-        tryFetchJson('../output/summary/dangling_summary.json'),
-        tryFetchJson('../output/summary/networkx_validation.json'),
-        tryFetchJson('../output/summary/scale_benchmark.json'),
-        tryFetchCsv('../output/summary/convergence.csv'),
-        tryFetchCsv('../output/summary/top20_pagerank.csv'),
-      ]);
-
-      const badge = document.getElementById('data-status');
-      if (dangling || nxVal || scale || conv || top20) {
-        badge.textContent = 'Connected to output/summary/';
-        badge.className = 'px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-      } else {
-        badge.textContent = 'Awaiting Pipeline Outputs (output/summary/)';
+      if (window.location.protocol !== 'file:') {
+        const [dangling, nxVal, scale, conv, top20Pr, top20In, top20Out, degDist] = await Promise.all([
+          tryFetchJson('../output/summary/dangling_summary.json'),
+          tryFetchJson('../output/summary/networkx_validation.json'),
+          tryFetchJson('../output/summary/scale_benchmark.json'),
+          tryFetchCsv('../output/summary/convergence.csv'),
+          tryFetchCsv('../output/summary/top20_pagerank.csv'),
+          tryFetchCsv('../output/summary/top20_indegree.csv'),
+          tryFetchCsv('../output/summary/top20_outdegree.csv'),
+          tryFetchCsv('../output/summary/degree_distribution.csv'),
+        ]);
+        Object.assign(state, { dangling, nxVal, scale, conv, top20Pr, top20In, top20Out, degDist });
       }
-
-      if (dangling) {
-        document.getElementById('kpi-nodes').textContent = Number(dangling.total_nodes).toLocaleString();
-        document.getElementById('kpi-dangling').textContent = Number(dangling.dangling_nodes).toLocaleString();
-        document.getElementById('kpi-dangling-pct').textContent = `${dangling.dangling_pct}% of graph`;
-      }
-      if (nxVal) {
-        document.getElementById('kpi-spearman').textContent = nxVal.spearman_rho;
-        document.getElementById('kpi-overlap').textContent = `Top-20 overlap: ${nxVal.top20_overlap}/20`;
-      }
-      if (scale) {
-        document.getElementById('kpi-scale').textContent = `${scale.sample_10k.total_sec}s / ${scale.full_web_google.total_sec}s`;
-        new Chart(document.getElementById('scaleChart'), {
-          type: 'bar',
-          data: {
-            labels: ['Degree Job', 'PageRank (10 Iter)'],
-            datasets: [
-              { label: '10K Sample (s)', data: [scale.sample_10k.degree_job_sec, scale.sample_10k.pagerank_10iter_sec], backgroundColor: '#38bdf8' },
-              { label: 'Full Dataset (s)', data: [scale.full_web_google.degree_job_sec, scale.full_web_google.pagerank_10iter_sec], backgroundColor: '#818cf8' }
-            ]
-          },
-          options: { plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
-        });
-      }
-      if (conv) {
-        new Chart(document.getElementById('convergenceChart'), {
-          type: 'line',
-          data: {
-            labels: conv.map(r => `Iter ${r.iteration}`),
-            datasets: [{ label: 'L1 Delta', data: conv.map(r => Number(r.l1_delta)), borderColor: '#34d399', tension: 0.25 }]
-          },
-          options: { plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { type: 'logarithmic', ticks: { color: '#94a3b8' } } } }
-        });
-      }
-      if (top20) {
-        const tbody = document.getElementById('top20-body');
-        tbody.innerHTML = top20.slice(0, 20).map((row, idx) => `
-          <tr class="hover:bg-slate-800/40">
-            <td class="px-5 py-2.5 font-mono text-xs text-slate-400">#${idx + 1}</td>
-            <td class="px-5 py-2.5 font-mono text-sky-300">${row.node_id}</td>
-            <td class="px-5 py-2.5 font-mono">${Number(row.pagerank).toExponential(4)}</td>
-            <td class="px-5 py-2.5">${row.in_degree ?? '--'}</td>
-            <td class="px-5 py-2.5">${row.out_degree ?? '--'}</td>
-          </tr>
-        `).join('');
-      }
+      renderAll();
     }
+
+    // Event bindings
+    document.querySelectorAll('.deg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.deg-btn').forEach(b => { b.classList.remove('tab-active'); b.classList.add('text-slate-400'); });
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-slate-400');
+        state.degMode = btn.dataset.degMode;
+        renderDegreeChart();
+      });
+    });
+
+    document.getElementById('conv-toggle').addEventListener('click', (e) => {
+      state.convMetric = state.convMetric === 'l1_delta' ? 'dangling_mass' : 'l1_delta';
+      e.target.textContent = state.convMetric === 'l1_delta' ? 'L1 Delta' : 'Dangling Mass';
+      renderConvergenceChart();
+    });
+
+    document.querySelectorAll('.table-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.table-tab').forEach(b => { b.classList.remove('tab-active'); b.classList.add('text-slate-300'); });
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-slate-300');
+        state.activeTab = btn.dataset.tab;
+        renderTable();
+      });
+    });
+
+    document.getElementById('node-filter').addEventListener('input', (e) => {
+      state.filterText = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById('folder-picker').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      const byName = new Map(files.map(f => [f.name, f]));
+      const readJson = async name => byName.has(name) ? JSON.parse(await byName.get(name).text()) : null;
+      const readCsv = async name => byName.has(name) ? parseCsvText(await byName.get(name).text()) : null;
+
+      state.dangling = (await readJson('dangling_summary.json')) ?? state.dangling;
+      state.nxVal = (await readJson('networkx_validation.json')) ?? state.nxVal;
+      state.scale = (await readJson('scale_benchmark.json')) ?? state.scale;
+      state.conv = (await readCsv('convergence.csv')) ?? state.conv;
+      state.top20Pr = (await readCsv('top20_pagerank.csv')) ?? state.top20Pr;
+      state.top20In = (await readCsv('top20_indegree.csv')) ?? state.top20In;
+      state.top20Out = (await readCsv('top20_outdegree.csv')) ?? state.top20Out;
+      state.degDist = (await readCsv('degree_distribution.csv')) ?? state.degDist;
+      renderAll();
+    });
+
     init();
   </script>
 </body>
