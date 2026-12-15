@@ -79,13 +79,12 @@
     <div id="view-overview" class="app-view space-y-6">
       <section class="card-surface rounded-xl p-6 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-bold text-white">What Is This Project? (Plain-English Summary)</h2>
+          <h2 class="text-base font-bold text-white">Project Overview — Web Page Ranking (PageRank)</h2>
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Problem Statement P8</span>
         </div>
         <p class="text-sm text-slate-300 leading-relaxed">
-          Imagine ranking <strong class="text-white">875,713 web pages</strong> connected by <strong class="text-cyan-300">5.1 million hyperlinks</strong> (Google's real SNAP <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded">web-Google</code> graph).
-          Instead of just counting raw links, <strong class="text-white">PageRank</strong> gives a page a higher score when <em>other important pages</em> link to it.
-          We built an end-to-end Big Data pipeline using <strong class="text-white">HDFS</strong> (distributed storage), <strong class="text-white">Java MapReduce</strong> (10-iteration PageRank), <strong class="text-white">Apache Pig</strong> (degree analytics), <strong class="text-white">Apache Hive</strong> (SQL + ORC compression), and <strong class="text-white">Python NetworkX</strong> (mathematical verification).
+          Distributed PageRank and graph degree analytics on <strong class="text-white">875,713 web pages</strong> and <strong class="text-cyan-300">5.1 million directed hyperlinks</strong> from the SNAP <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded">web-Google</code> dataset.
+          The pipeline integrates <strong class="text-white">HDFS</strong> (distributed storage), <strong class="text-white">Java MapReduce</strong> (10-iteration PageRank with dangling-node mass redistribution), <strong class="text-white">Apache Pig</strong> (degree analytics), <strong class="text-white">Apache Hive</strong> (SQL &amp; SNAPPY ORC compression), and <strong class="text-white">Python NetworkX</strong> (10,000-node ground-truth validation).
         </p>
       </section>
 
@@ -148,7 +147,7 @@
     <!-- VIEW 2: P8 QUESTIONS & CHARTS -->
     <div id="view-questions" class="app-view hidden space-y-6">
       <section class="card-surface rounded-xl p-5 space-y-3">
-        <h2 class="text-sm font-bold text-white">Exam Questions Q1–Q5 Answered in Plain English</h2>
+        <h2 class="text-sm font-bold text-white">P8 Exam Questions (Q1–Q5) &amp; Verified Findings</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           <div class="rounded-lg bg-slate-900/70 border border-slate-800 p-3.5">
             <p class="font-semibold text-cyan-300">Q1: Are Top-20 PageRank pages the same as Top-20 In-Degree?</p>
