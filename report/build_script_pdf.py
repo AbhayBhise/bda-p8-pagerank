@@ -8,6 +8,7 @@ Builds a cleanly formatted PDF (report/BDA_P8_Speaker_Script_and_Reference.pdf) 
      (excluding the excluded PPT-teammate prompt).
 """
 
+import base64
 from pathlib import Path
 import shutil
 import subprocess
@@ -15,6 +16,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parent.parent
 OUT_HTML = ROOT / "report" / "BDA_P8_Speaker_Script_and_Reference.html"
 OUT_PDF = ROOT / "report" / "BDA_P8_Speaker_Script_and_Reference.pdf"
+ARCH_PNG = ROOT / "viz" / "charts" / "00_system_architecture.png"
 
 
 HTML_CONTENT = """<!DOCTYPE html>
@@ -206,8 +208,17 @@ HTML_CONTENT = """<!DOCTYPE html>
 
   <div class="slide-card">
     <div class="slide-meta">Slide 4 &bull; Speaker: Member 1 (Tech Lead)</div>
-    <div class="slide-title">System Architecture &amp; Execution Environment</div>
-    <p>"To guarantee identical behavior across all four laptops, we containerized a 9-service Docker Compose cluster running Hadoop 3.2.1 HDFS and YARN, Apache Pig 0.17, Apache Hive 2.3.2 with a PostgreSQL metastore, and Python 3.10. Every tool integrates cleanly through HDFS under <code>/bda/p8/</code> using shared schemas. We also baked YARN ResourceManager hostname and shuffle settings directly into <code>hadoop.env</code> so any fresh deployment runs end-to-end without manual patching."</p>
+    <div class="slide-title">System Architecture &amp; Component Justification</div>
+    <img src="__ARCH_IMG__" alt="System Architecture Diagram" style="width:100%; border:1px solid #cbd5e1; border-radius:4px; margin:6px 0 8px 0;" />
+    <p>"Slide 4 shows our end-to-end architecture inside a 9-container Docker Compose cluster. Here is what each component does and why it is part of the design:</p>
+    <ul>
+      <li><strong>1 &amp; 2. SNAP Dataset &amp; Python Preprocessing (<code>download_and_prepare.py</code>):</strong> Downloads <code>web-Google.txt.gz</code> (20.19 MB), removes <code>#</code> comment lines that would break Hadoop parsers, and builds a deterministic 10,000-node BFS sample (67,666 edges) so we can test fast before running the 5.1M-edge full job.</li>
+      <li><strong>3. HDFS Storage Layer (NameNode + 2 DataNodes):</strong> Acts as our single shared integration bus under <code>/bda/p8/</code>. Because Java MapReduce, Pig, and Hive all read and write directly to HDFS using fixed TSV/ORC schemas, we never need manual file conversions between tools.</li>
+      <li><strong>4A. Java MapReduce (<code>DegreeCountDriver</code> &amp; <code>PageRankDriver</code>):</strong> Chosen for low-level iterative graph compute and CE branch compliance—giving us full control over the map-side <code>DegreeCombiner</code>, <code>NodeHashPartitioner</code>, dangling-node mass redistribution, and 10<sup>9</sup>-scaled convergence counters.</li>
+      <li><strong>4B. Apache Pig 0.17 (<code>degree_analysis.pig</code>):</strong> Chosen for concise high-level ETL—computing Top-20 in/out-degree and 706 degree bins in 9 operators without Java boilerplate.</li>
+      <li><strong>4C. Apache Hive 2.3.2 (<code>p8_analytics.hql</code> + PostgreSQL Metastore):</strong> Chosen for SQL data warehousing—demonstrating External vs. Managed tables, 55.31% storage savings with SNAPPY ORC, partitioned queries, and relational JOINs across MapReduce outputs.</li>
+      <li><strong>5 &amp; 6. NetworkX Validation, Scale Benchmark &amp; Deliverables:</strong> Validates our 10K MapReduce math against Python <code>networkx</code> (Spearman &rho; = 0.99989), measures sub-linear scaling (290s vs. 567s), and exports 8 summary files to drive our 5 Matplotlib charts, SlatePulse dashboard, PDF report, and this PPT."</li>
+    </ul>
   </div>
 
   <div class="slide-card">
@@ -349,7 +360,9 @@ HTML_CONTENT = """<!DOCTYPE html>
 
 def main() -> None:
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
-    OUT_HTML.write_text(HTML_CONTENT, encoding="utf-8")
+    arch_b64 = base64.b64encode(ARCH_PNG.read_bytes()).decode("ascii")
+    rendered = HTML_CONTENT.replace("__ARCH_IMG__", f"data:image/png;base64,{arch_b64}")
+    OUT_HTML.write_text(rendered, encoding="utf-8")
 
     edge = shutil.which("msedge") or r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
     if not Path(edge).exists():

@@ -334,39 +334,12 @@ def main() -> None:
     s4 = prs.slides.add_slide(blank)
     add_header(s4, "Infrastructure & Integration", "Containerized 9-Service Hadoop, Pig & Hive Stack Sharing HDFS", 4)
 
-    stages = [
-        ("1. HDFS Storage", "Hadoop 3.2.1\n2 DataNodes + NameNode\n/bda/p8/raw, output, pig, hive"),
-        ("2. Java MapReduce", "YARN + Java 8\nDegreeCountDriver\nPageRankDriver (10 iter)"),
-        ("3. Apache Pig", "Pig 0.17.0 (MR mode)\n9 relational operators\nTop-20 & 706 degree bins"),
-        ("4. Apache Hive", "Hive 2.3.2 + PostgreSQL\nExternal, Managed, ORC\nPartitioned JOIN + GROUP BY"),
-        ("5. Validation & Viz", "Python 3.10\nNetworkX 10K check\n5 Charts + PDF + Dashboard"),
-    ]
-    x = 0.65
-    for idx, (st_title, st_body) in enumerate(stages):
-        add_card(s4, x, 1.55, 2.22, 1.95, bg=SOFT_BLUE if idx in (1, 3) else CARD_BG)
-        tb = s4.shapes.add_textbox(Inches(x + 0.14), Inches(1.7), Inches(1.94), Inches(1.65))
-        tf = tb.text_frame
-        tf.word_wrap = True
-        p = tf.paragraphs[0]
-        p.text = st_title
-        p.font.name = FONT_MAIN
-        p.font.size = Pt(12)
-        p.font.bold = True
-        p.font.color.rgb = ACCENT
-        p.space_after = Pt(6)
-        p2 = tf.add_paragraph()
-        p2.text = st_body
-        p2.font.name = FONT_MAIN
-        p2.font.size = Pt(10.5)
-        p2.font.color.rgb = SLATE
-        x += 2.45
+    s4.shapes.add_picture(str(CHARTS / "00_system_architecture.png"), Inches(0.65), Inches(1.36), width=Inches(12.03))
 
-    add_card(s4, 0.65, 3.8, 12.03, 2.95)
-    add_bullets(s4, 0.9, 4.0, 11.5, 2.55, "How Components Integrate Without Manual File Conversions", [
-        ("HDFS as Single Source of Truth", "Every module reads and writes strictly typed TSV/ORC files under /bda/p8/, documented in docs/INTERFACE_CONTRACTS.md."),
-        ("Reproducible Cluster (infrastructure/docker-compose.yml)", "Runs NameNode, DataNode, ResourceManager, NodeManager, HistoryServer, Hive Metastore (PostgreSQL), HiveServer2, and bda-client."),
-        ("Cluster Networking Fix (DEC-008)", "Configured yarn.resourcemanager.hostname=resourcemanager, mapreduce_shuffle, and IP-mode DataNode access in hadoop.env so every fresh cluster executes YARN jobs cleanly."),
-    ], font_size=12)
+    add_card(s4, 0.65, 5.65, 12.03, 1.22, bg=SOFT_BLUE)
+    add_bullets(s4, 0.85, 5.74, 11.6, 1.05, None, [
+        ("Architecture Justification", "HDFS acts as the shared integration bus (/bda/p8/) so Java MapReduce, Pig, and Hive read/write common TSV/ORC schemas without conversion scripts. Docker Compose (DEC-008) locks Hadoop 3.2.1, Pig 0.17, and Hive 2.3.2 across all laptops."),
+    ], font_size=10.5)
 
     # -------------------------------------------------------------------------
     # SLIDE 5: HDFS Operations & Verification
