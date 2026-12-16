@@ -251,64 +251,6 @@
           </div>
         </div>
       </section>
-
-      <!-- Mathematical Formulas Section -->
-      <section class="card-surface rounded-xl p-5 space-y-4">
-        <div>
-          <h2 class="text-sm font-bold text-white">Mathematical Formulas &amp; Metrics Used in This Project</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Exact equations implemented across Java MapReduce, Apache Pig, Apache Hive, and Python NetworkX validation</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-          <div class="rounded-lg bg-slate-900/80 border border-slate-800 p-4 space-y-1.5">
-            <p class="font-semibold text-cyan-300">1. Iterative PageRank (d = 0.85)</p>
-            <p class="font-mono text-[11px] text-white bg-slate-950/70 px-2.5 py-1.5 rounded border border-slate-800">
-              PR_t(v) = (1 - d)/N + d &middot; [&Sigma; PR_{t-1}(u)/out(u) + M_dangling/N]
-            </p>
-            <p class="text-slate-400">N = 875,713 pages; M_dangling redistributes rank from 136,259 zero-out-degree pages.</p>
-          </div>
-
-          <div class="rounded-lg bg-slate-900/80 border border-slate-800 p-4 space-y-1.5">
-            <p class="font-semibold text-amber-300">2. Dangling Node Share (Q2)</p>
-            <p class="font-mono text-[11px] text-white bg-slate-950/70 px-2.5 py-1.5 rounded border border-slate-800">
-              Dangling % = (Dangling Nodes / Total Nodes) &times; 100
-            </p>
-            <p class="text-slate-400">(136,259 / 875,713) &times; 100 = <strong>15.5598%</strong> (Hive SQL &amp; MapReduce).</p>
-          </div>
-
-          <div class="rounded-lg bg-slate-900/80 border border-slate-800 p-4 space-y-1.5">
-            <p class="font-semibold text-sky-300">3. L1 Convergence Delta (Q4)</p>
-            <p class="font-mono text-[11px] text-white bg-slate-950/70 px-2.5 py-1.5 rounded border border-slate-800">
-              L1_t = &Sigma; |PR_t(v) - PR_{t-1}(v)|
-            </p>
-            <p class="text-slate-400">Scaled by 10<sup>9</sup> in Hadoop Counters; drops 0.87685 &rarr; 0.01126 (98.72%).</p>
-          </div>
-
-          <div class="rounded-lg bg-slate-900/80 border border-slate-800 p-4 space-y-1.5">
-            <p class="font-semibold text-emerald-300">4. NetworkX Validation (Q5)</p>
-            <p class="font-mono text-[11px] text-white bg-slate-950/70 px-2.5 py-1.5 rounded border border-slate-800">
-              &rho; = 1 - (6 &Sigma; d_i&sup2;) / [n(n&sup2; - 1)]  |  L1_err = &Sigma; |PR_MR - PR_NX|
-            </p>
-            <p class="text-slate-400">Spearman &rho; = 0.99989, Pearson r = 0.999596, L1 error = 0.019841.</p>
-          </div>
-
-          <div class="rounded-lg bg-slate-900/80 border border-slate-800 p-4 space-y-1.5">
-            <p class="font-semibold text-violet-300">5. Combiner Shuffle Cut</p>
-            <p class="font-mono text-[11px] text-white bg-slate-950/70 px-2.5 py-1.5 rounded border border-slate-800">
-              Cut % = ((Map Out - Combine Out) / Map Out) &times; 100
-            </p>
-            <p class="text-slate-400">10K: 92.61% (135,332 &rarr; 10,000); Full: 79.34% (11.77M &rarr; 2.43M).</p>
-          </div>
-
-          <div class="rounded-lg bg-slate-900/80 border border-slate-800 p-4 space-y-1.5">
-            <p class="font-semibold text-cyan-300">6. ORC Compression &amp; Log Scale</p>
-            <p class="font-mono text-[11px] text-white bg-slate-950/70 px-2.5 py-1.5 rounded border border-slate-800">
-              ORC Savings = (Text - ORC) / Text &times; 100  |  log10(deg + 1)
-            </p>
-            <p class="text-slate-400">Hive ORC saved 55.31% (67.0 MB &rarr; 30.0 MB); Pig computes log10(deg + 1).</p>
-          </div>
-        </div>
-      </section>
     </div>
 
     <!-- VIEW 3: TOP-20 RANKINGS EXPLORER -->
